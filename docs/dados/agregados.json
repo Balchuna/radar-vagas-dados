@@ -1,580 +1,580 @@
 {
  "panorama": [
   {
-   "ultima_coleta": "2026-11-30T23:25:15+00:00",
+   "ultima_coleta": "2026-12-07T23:49:45+00:00",
    "primeira_coleta": "2026-11-14T02:38:49+00:00",
-   "execucoes": 5,
-   "dias_com_coleta": 4,
+   "execucoes": 6,
+   "dias_com_coleta": 5,
    "empresas_consultadas": 31,
    "empresas_ok": 30,
    "empresas_com_vaga": 27,
-   "vagas_ativas": 1251,
-   "vagas_ti": 319,
-   "vagas_dados": 96,
-   "vagas_dados_acessiveis": 34,
-   "vagas_dados_junior_estagio": 2,
+   "vagas_ativas": 1164,
+   "vagas_ti": 294,
+   "vagas_dados": 95,
+   "vagas_dados_acessiveis": 31,
+   "vagas_dados_junior_estagio": 4,
    "vagas_dados_ti_junior_estagio": 18,
    "publicacao_mais_antiga": "2022-01-12",
-   "publicacao_mais_recente": "2026-11-30",
+   "publicacao_mais_recente": "2026-12-07",
    "versao_dicionario_skills": 2
   }
  ],
  "area_por_nivel": [
   {
    "area": "dados",
-   "estagio": 0,
-   "junior": 2,
-   "pleno": 7,
-   "senior": 51,
+   "estagio": 1,
+   "junior": 3,
+   "pleno": 8,
+   "senior": 52,
    "lideranca": 4,
-   "nao_informada": 32,
-   "total": 96
+   "nao_informada": 27,
+   "total": 95
   },
   {
    "area": "ti",
-   "estagio": 7,
-   "junior": 9,
-   "pleno": 19,
-   "senior": 176,
-   "lideranca": 26,
-   "nao_informada": 82,
-   "total": 319
+   "estagio": 6,
+   "junior": 8,
+   "pleno": 18,
+   "senior": 161,
+   "lideranca": 22,
+   "nao_informada": 79,
+   "total": 294
   },
   {
    "area": "outras",
-   "estagio": 16,
-   "junior": 35,
-   "pleno": 40,
-   "senior": 162,
-   "lideranca": 109,
-   "nao_informada": 474,
-   "total": 836
+   "estagio": 14,
+   "junior": 34,
+   "pleno": 43,
+   "senior": 149,
+   "lideranca": 113,
+   "nao_informada": 422,
+   "total": 775
   }
  ],
  "top_skills_dados": [
   {
    "skill": "Python",
    "categoria": "linguagem",
-   "vagas": 70,
-   "pct": 72.9
+   "vagas": 67,
+   "pct": 70.5
   },
   {
    "skill": "SQL",
    "categoria": "linguagem",
-   "vagas": 70,
-   "pct": 72.9
+   "vagas": 64,
+   "pct": 67.4
+  },
+  {
+   "skill": "Inglês",
+   "categoria": "idioma",
+   "vagas": 33,
+   "pct": 34.7
   },
   {
    "skill": "AWS",
    "categoria": "nuvem",
-   "vagas": 31,
-   "pct": 32.3
-  },
-  {
-   "skill": "ETL/pipelines de dados",
-   "categoria": "engenharia_dados",
-   "vagas": 31,
-   "pct": 32.3
+   "vagas": 30,
+   "pct": 31.6
   },
   {
    "skill": "Estatística",
    "categoria": "analise",
    "vagas": 28,
-   "pct": 29.2
+   "pct": 29.5
   },
   {
-   "skill": "Airflow",
-   "categoria": "engenharia_dados",
-   "vagas": 26,
-   "pct": 27.1
-  },
-  {
-   "skill": "Inglês",
-   "categoria": "idioma",
+   "skill": "Git",
+   "categoria": "infra",
    "vagas": 25,
-   "pct": 26.0
+   "pct": 26.3
+  },
+  {
+   "skill": "IA generativa / LLM",
+   "categoria": "ia",
+   "vagas": 25,
+   "pct": 26.3
   },
   {
    "skill": "Machine Learning",
    "categoria": "ia",
    "vagas": 25,
-   "pct": 26.0
+   "pct": 26.3
   },
   {
-   "skill": "Modelagem de dados",
+   "skill": "Airflow",
    "categoria": "engenharia_dados",
    "vagas": 24,
-   "pct": 25.0
+   "pct": 25.3
   },
   {
-   "skill": "Git",
-   "categoria": "infra",
-   "vagas": 23,
-   "pct": 24.0
-  },
-  {
-   "skill": "Spark",
+   "skill": "ETL/pipelines de dados",
    "categoria": "engenharia_dados",
-   "vagas": 23,
-   "pct": 24.0
-  },
-  {
-   "skill": "IA generativa / LLM",
-   "categoria": "ia",
-   "vagas": 21,
-   "pct": 21.9
+   "vagas": 24,
+   "pct": 25.3
   },
   {
    "skill": "CI/CD",
    "categoria": "infra",
-   "vagas": 20,
-   "pct": 20.8
+   "vagas": 22,
+   "pct": 23.2
   },
   {
-   "skill": "Data Warehouse/Lake",
+   "skill": "Spark",
    "categoria": "engenharia_dados",
-   "vagas": 20,
-   "pct": 20.8
+   "vagas": 22,
+   "pct": 23.2
+  },
+  {
+   "skill": "Excel/planilhas",
+   "categoria": "bi",
+   "vagas": 21,
+   "pct": 22.1
   },
   {
    "skill": "Power BI",
    "categoria": "bi",
    "vagas": 19,
-   "pct": 19.8
+   "pct": 20.0
   },
   {
-   "skill": "Databricks",
-   "categoria": "banco",
+   "skill": "Modelagem de dados",
+   "categoria": "engenharia_dados",
    "vagas": 18,
-   "pct": 18.8
+   "pct": 18.9
   },
   {
-   "skill": "Looker",
-   "categoria": "bi",
-   "vagas": 18,
-   "pct": 18.8
-  },
-  {
-   "skill": "Excel/planilhas",
-   "categoria": "bi",
+   "skill": "Data Warehouse/Lake",
+   "categoria": "engenharia_dados",
    "vagas": 17,
-   "pct": 17.7
-  },
-  {
-   "skill": "Tableau",
-   "categoria": "bi",
-   "vagas": 17,
-   "pct": 17.7
+   "pct": 17.9
   },
   {
    "skill": "Terraform/IaC",
    "categoria": "infra",
    "vagas": 17,
-   "pct": 17.7
+   "pct": 17.9
+  },
+  {
+   "skill": "Databricks",
+   "categoria": "banco",
+   "vagas": 16,
+   "pct": 16.8
+  },
+  {
+   "skill": "GCP",
+   "categoria": "nuvem",
+   "vagas": 13,
+   "pct": 13.7
+  },
+  {
+   "skill": "Looker",
+   "categoria": "bi",
+   "vagas": 13,
+   "pct": 13.7
   }
  ],
  "top_skills_dados_acessiveis": [
   {
-   "skill": "SQL",
-   "categoria": "linguagem",
-   "vagas": 23,
-   "pct": 67.6
-  },
-  {
    "skill": "Python",
    "categoria": "linguagem",
-   "vagas": 21,
-   "pct": 61.8
+   "vagas": 19,
+   "pct": 61.3
+  },
+  {
+   "skill": "SQL",
+   "categoria": "linguagem",
+   "vagas": 18,
+   "pct": 58.1
   },
   {
    "skill": "Estatística",
    "categoria": "analise",
    "vagas": 13,
-   "pct": 38.2
-  },
-  {
-   "skill": "ETL/pipelines de dados",
-   "categoria": "engenharia_dados",
-   "vagas": 12,
-   "pct": 35.3
-  },
-  {
-   "skill": "AWS",
-   "categoria": "nuvem",
-   "vagas": 9,
-   "pct": 26.5
+   "pct": 41.9
   },
   {
    "skill": "Excel/planilhas",
    "categoria": "bi",
-   "vagas": 9,
-   "pct": 26.5
-  },
-  {
-   "skill": "Looker",
-   "categoria": "bi",
-   "vagas": 9,
-   "pct": 26.5
-  },
-  {
-   "skill": "Power BI",
-   "categoria": "bi",
-   "vagas": 9,
-   "pct": 26.5
+   "vagas": 12,
+   "pct": 38.7
   },
   {
    "skill": "Inglês",
    "categoria": "idioma",
-   "vagas": 8,
-   "pct": 23.5
+   "vagas": 11,
+   "pct": 35.5
   },
   {
-   "skill": "Modelagem de dados",
-   "categoria": "engenharia_dados",
-   "vagas": 8,
-   "pct": 23.5
+   "skill": "Power BI",
+   "categoria": "bi",
+   "vagas": 10,
+   "pct": 32.3
   },
   {
-   "skill": "Data Warehouse/Lake",
+   "skill": "ETL/pipelines de dados",
    "categoria": "engenharia_dados",
    "vagas": 7,
-   "pct": 20.6
+   "pct": 22.6
   },
   {
    "skill": "Git",
    "categoria": "infra",
    "vagas": 7,
-   "pct": 20.6
+   "pct": 22.6
   },
   {
    "skill": "Google Analytics",
    "categoria": "analise",
    "vagas": 7,
-   "pct": 20.6
+   "pct": 22.6
+  },
+  {
+   "skill": "Looker",
+   "categoria": "bi",
+   "vagas": 7,
+   "pct": 22.6
+  },
+  {
+   "skill": "AWS",
+   "categoria": "nuvem",
+   "vagas": 6,
+   "pct": 19.4
+  },
+  {
+   "skill": "Databricks",
+   "categoria": "banco",
+   "vagas": 5,
+   "pct": 16.1
+  },
+  {
+   "skill": "IA generativa / LLM",
+   "categoria": "ia",
+   "vagas": 5,
+   "pct": 16.1
   },
   {
    "skill": "Tableau",
    "categoria": "bi",
-   "vagas": 7,
-   "pct": 20.6
+   "vagas": 5,
+   "pct": 16.1
   },
   {
    "skill": "Airflow",
    "categoria": "engenharia_dados",
-   "vagas": 6,
-   "pct": 17.6
+   "vagas": 4,
+   "pct": 12.9
   }
  ],
  "skills_por_nivel_dados": [
   {
+   "skill": "Excel/planilhas",
+   "vagas_dados": 21,
+   "vagas_acessiveis": 12,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 38.7,
+   "vagas_pleno_ou_acima": 9,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 14.1,
+   "diferenca_pp": 24.6,
+   "margem_95_pp": 19.1,
+   "diferenca_clara": true
+  },
+  {
    "skill": "Estatística",
    "vagas_dados": 28,
    "vagas_acessiveis": 13,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 38.2,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 41.9,
    "vagas_pleno_ou_acima": 15,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 24.2,
-   "diferenca_pp": 14.0,
-   "margem_95_pp": 19.5,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "Excel/planilhas",
-   "vagas_dados": 17,
-   "vagas_acessiveis": 9,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 26.5,
-   "vagas_pleno_ou_acima": 8,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 12.9,
-   "diferenca_pp": 13.6,
-   "margem_95_pp": 17.0,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "Looker",
-   "vagas_dados": 18,
-   "vagas_acessiveis": 9,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 26.5,
-   "vagas_pleno_ou_acima": 9,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 14.5,
-   "diferenca_pp": 12.0,
-   "margem_95_pp": 17.2,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 23.4,
+   "diferenca_pp": 18.5,
+   "margem_95_pp": 20.2,
    "diferenca_clara": false
   },
   {
    "skill": "Power BI",
    "vagas_dados": 19,
-   "vagas_acessiveis": 9,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 26.5,
-   "vagas_pleno_ou_acima": 10,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 16.1,
-   "diferenca_pp": 10.3,
-   "margem_95_pp": 17.4,
+   "vagas_acessiveis": 10,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 32.3,
+   "vagas_pleno_ou_acima": 9,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 14.1,
+   "diferenca_pp": 18.2,
+   "margem_95_pp": 18.5,
    "diferenca_clara": false
   },
   {
-   "skill": "dbt",
-   "vagas_dados": 12,
-   "vagas_acessiveis": 6,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 17.6,
-   "vagas_pleno_ou_acima": 6,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 9.7,
-   "diferenca_pp": 8.0,
-   "margem_95_pp": 14.8,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "ETL/pipelines de dados",
-   "vagas_dados": 31,
-   "vagas_acessiveis": 12,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 35.3,
-   "vagas_pleno_ou_acima": 19,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 30.6,
-   "diferenca_pp": 4.6,
-   "margem_95_pp": 19.7,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "Tableau",
-   "vagas_dados": 17,
+   "skill": "Looker",
+   "vagas_dados": 13,
    "vagas_acessiveis": 7,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 20.6,
-   "vagas_pleno_ou_acima": 10,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 16.1,
-   "diferenca_pp": 4.5,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 22.6,
+   "vagas_pleno_ou_acima": 6,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 9.4,
+   "diferenca_pp": 13.2,
    "margem_95_pp": 16.4,
    "diferenca_clara": false
   },
   {
-   "skill": "Snowflake",
-   "vagas_dados": 11,
-   "vagas_acessiveis": 4,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 11.8,
+   "skill": "Tableau",
+   "vagas_dados": 12,
+   "vagas_acessiveis": 5,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 16.1,
    "vagas_pleno_ou_acima": 7,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 11.3,
-   "diferenca_pp": 0.5,
-   "margem_95_pp": 13.4,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 10.9,
+   "diferenca_pp": 5.2,
+   "margem_95_pp": 15.0,
    "diferenca_clara": false
   },
   {
-   "skill": "Data Warehouse/Lake",
-   "vagas_dados": 20,
-   "vagas_acessiveis": 7,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 20.6,
-   "vagas_pleno_ou_acima": 13,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 21.0,
-   "diferenca_pp": -0.4,
-   "margem_95_pp": 17.0,
+   "skill": "dbt",
+   "vagas_dados": 11,
+   "vagas_acessiveis": 4,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 12.9,
+   "vagas_pleno_ou_acima": 7,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 10.9,
+   "diferenca_pp": 2.0,
+   "margem_95_pp": 14.1,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "Inglês",
+   "vagas_dados": 33,
+   "vagas_acessiveis": 11,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 35.5,
+   "vagas_pleno_ou_acima": 22,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 34.4,
+   "diferenca_pp": 1.1,
+   "margem_95_pp": 20.5,
    "diferenca_clara": false
   },
   {
    "skill": "Databricks",
-   "vagas_dados": 18,
-   "vagas_acessiveis": 6,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 17.6,
-   "vagas_pleno_ou_acima": 12,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 19.4,
-   "diferenca_pp": -1.7,
-   "margem_95_pp": 16.1,
+   "vagas_dados": 16,
+   "vagas_acessiveis": 5,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 16.1,
+   "vagas_pleno_ou_acima": 11,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 17.2,
+   "diferenca_pp": -1.1,
+   "margem_95_pp": 15.9,
    "diferenca_clara": false
   },
   {
-   "skill": "Modelagem de dados",
+   "skill": "ETL/pipelines de dados",
    "vagas_dados": 24,
-   "vagas_acessiveis": 8,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 23.5,
-   "vagas_pleno_ou_acima": 16,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 25.8,
-   "diferenca_pp": -2.3,
-   "margem_95_pp": 17.9,
+   "vagas_acessiveis": 7,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 22.6,
+   "vagas_pleno_ou_acima": 17,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 26.6,
+   "diferenca_pp": -4.0,
+   "margem_95_pp": 18.3,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "Git",
+   "vagas_dados": 25,
+   "vagas_acessiveis": 7,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 22.6,
+   "vagas_pleno_ou_acima": 18,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 28.1,
+   "diferenca_pp": -5.5,
+   "margem_95_pp": 18.4,
    "diferenca_clara": false
   },
   {
    "skill": "GCP",
    "vagas_dados": 13,
+   "vagas_acessiveis": 3,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 9.7,
+   "vagas_pleno_ou_acima": 10,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 15.6,
+   "diferenca_pp": -5.9,
+   "margem_95_pp": 13.7,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "Data Warehouse/Lake",
+   "vagas_dados": 17,
    "vagas_acessiveis": 4,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 11.8,
-   "vagas_pleno_ou_acima": 9,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 14.5,
-   "diferenca_pp": -2.8,
-   "margem_95_pp": 13.9,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "Inglês",
-   "vagas_dados": 25,
-   "vagas_acessiveis": 8,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 23.5,
-   "vagas_pleno_ou_acima": 17,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 27.4,
-   "diferenca_pp": -3.9,
-   "margem_95_pp": 18.1,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "Git",
-   "vagas_dados": 23,
-   "vagas_acessiveis": 7,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 20.6,
-   "vagas_pleno_ou_acima": 16,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 25.8,
-   "diferenca_pp": -5.2,
-   "margem_95_pp": 17.4,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 12.9,
+   "vagas_pleno_ou_acima": 13,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 20.3,
+   "diferenca_pp": -7.4,
+   "margem_95_pp": 15.4,
    "diferenca_clara": false
   },
   {
    "skill": "Azure",
-   "vagas_dados": 10,
+   "vagas_dados": 11,
    "vagas_acessiveis": 2,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 5.9,
-   "vagas_pleno_ou_acima": 8,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 12.9,
-   "diferenca_pp": -7.0,
-   "margem_95_pp": 11.5,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 6.5,
+   "vagas_pleno_ou_acima": 9,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 14.1,
+   "diferenca_pp": -7.6,
+   "margem_95_pp": 12.2,
    "diferenca_clara": false
   },
   {
-   "skill": "SQL",
-   "vagas_dados": 70,
-   "vagas_acessiveis": 23,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 67.6,
-   "vagas_pleno_ou_acima": 47,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 75.8,
-   "diferenca_pp": -8.2,
-   "margem_95_pp": 19.0,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "AWS",
-   "vagas_dados": 31,
-   "vagas_acessiveis": 9,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 26.5,
-   "vagas_pleno_ou_acima": 22,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 35.5,
+   "skill": "Modelagem de dados",
+   "vagas_dados": 18,
+   "vagas_acessiveis": 4,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 12.9,
+   "vagas_pleno_ou_acima": 14,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 21.9,
    "diferenca_pp": -9.0,
-   "margem_95_pp": 19.0,
+   "margem_95_pp": 15.6,
    "diferenca_clara": false
   },
   {
    "skill": "Kafka",
    "vagas_dados": 10,
    "vagas_acessiveis": 1,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 2.9,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 3.2,
    "vagas_pleno_ou_acima": 9,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 14.5,
-   "diferenca_pp": -11.6,
-   "margem_95_pp": 10.4,
-   "diferenca_clara": true
-  },
-  {
-   "skill": "Spark",
-   "vagas_dados": 23,
-   "vagas_acessiveis": 5,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 14.7,
-   "vagas_pleno_ou_acima": 18,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 29.0,
-   "diferenca_pp": -14.3,
-   "margem_95_pp": 16.4,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "Airflow",
-   "vagas_dados": 26,
-   "vagas_acessiveis": 6,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 17.6,
-   "vagas_pleno_ou_acima": 20,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 32.3,
-   "diferenca_pp": -14.6,
-   "margem_95_pp": 17.3,
-   "diferenca_clara": false
-  },
-  {
-   "skill": "IA generativa / LLM",
-   "vagas_dados": 21,
-   "vagas_acessiveis": 4,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 11.8,
-   "vagas_pleno_ou_acima": 17,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 27.4,
-   "diferenca_pp": -15.7,
-   "margem_95_pp": 15.5,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 14.1,
+   "diferenca_pp": -10.8,
+   "margem_95_pp": 10.5,
    "diferenca_clara": true
   },
   {
    "skill": "Python",
-   "vagas_dados": 70,
-   "vagas_acessiveis": 21,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 61.8,
-   "vagas_pleno_ou_acima": 49,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 79.0,
-   "diferenca_pp": -17.3,
-   "margem_95_pp": 19.2,
+   "vagas_dados": 67,
+   "vagas_acessiveis": 19,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 61.3,
+   "vagas_pleno_ou_acima": 48,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 75.0,
+   "diferenca_pp": -13.7,
+   "margem_95_pp": 20.2,
    "diferenca_clara": false
   },
   {
+   "skill": "SQL",
+   "vagas_dados": 64,
+   "vagas_acessiveis": 18,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 58.1,
+   "vagas_pleno_ou_acima": 46,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 71.9,
+   "diferenca_pp": -13.8,
+   "margem_95_pp": 20.6,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "IA generativa / LLM",
+   "vagas_dados": 25,
+   "vagas_acessiveis": 5,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 16.1,
+   "vagas_pleno_ou_acima": 20,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 31.3,
+   "diferenca_pp": -15.1,
+   "margem_95_pp": 17.2,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "Spark",
+   "vagas_dados": 22,
+   "vagas_acessiveis": 4,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 12.9,
+   "vagas_pleno_ou_acima": 18,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 28.1,
+   "diferenca_pp": -15.2,
+   "margem_95_pp": 16.1,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "Kubernetes",
+   "vagas_dados": 10,
+   "vagas_acessiveis": 0,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 0.0,
+   "vagas_pleno_ou_acima": 10,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 15.6,
+   "diferenca_pp": -15.6,
+   "margem_95_pp": 8.9,
+   "diferenca_clara": true
+  },
+  {
+   "skill": "AWS",
+   "vagas_dados": 30,
+   "vagas_acessiveis": 6,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 19.4,
+   "vagas_pleno_ou_acima": 24,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 37.5,
+   "diferenca_pp": -18.1,
+   "margem_95_pp": 18.3,
+   "diferenca_clara": false
+  },
+  {
+   "skill": "Airflow",
+   "vagas_dados": 24,
+   "vagas_acessiveis": 4,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 12.9,
+   "vagas_pleno_ou_acima": 20,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 31.3,
+   "diferenca_pp": -18.3,
+   "margem_95_pp": 16.4,
+   "diferenca_clara": true
+  },
+  {
    "skill": "CI/CD",
-   "vagas_dados": 20,
+   "vagas_dados": 22,
    "vagas_acessiveis": 3,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 8.8,
-   "vagas_pleno_ou_acima": 17,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 27.4,
-   "diferenca_pp": -18.6,
-   "margem_95_pp": 14.6,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 9.7,
+   "vagas_pleno_ou_acima": 19,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 29.7,
+   "diferenca_pp": -20.0,
+   "margem_95_pp": 15.3,
    "diferenca_clara": true
   },
   {
    "skill": "Terraform/IaC",
    "vagas_dados": 17,
    "vagas_acessiveis": 1,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 2.9,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 3.2,
    "vagas_pleno_ou_acima": 16,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 25.8,
-   "diferenca_pp": -22.9,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 25.0,
+   "diferenca_pp": -21.8,
    "margem_95_pp": 12.3,
    "diferenca_clara": true
   },
@@ -582,319 +582,314 @@
    "skill": "Machine Learning",
    "vagas_dados": 25,
    "vagas_acessiveis": 3,
-   "total_acessiveis": 34,
-   "pct_acessiveis": 8.8,
+   "total_acessiveis": 31,
+   "pct_acessiveis": 9.7,
    "vagas_pleno_ou_acima": 22,
-   "total_pleno_ou_acima": 62,
-   "pct_pleno_ou_acima": 35.5,
-   "diferenca_pp": -26.7,
-   "margem_95_pp": 15.2,
+   "total_pleno_ou_acima": 64,
+   "pct_pleno_ou_acima": 34.4,
+   "diferenca_pp": -24.7,
+   "margem_95_pp": 15.6,
    "diferenca_clara": true
   }
  ],
  "categorias_dados": [
   {
    "categoria": "linguagem",
-   "vagas": 83,
-   "pct": 86.5
+   "vagas": 78,
+   "pct": 82.1
   },
   {
    "categoria": "engenharia_dados",
-   "vagas": 53,
-   "pct": 55.2
+   "vagas": 45,
+   "pct": 47.4
   },
   {
    "categoria": "nuvem",
    "vagas": 41,
-   "pct": 42.7
+   "pct": 43.2
   },
   {
-   "categoria": "banco",
-   "vagas": 38,
-   "pct": 39.6
+   "categoria": "ia",
+   "vagas": 40,
+   "pct": 42.1
   },
   {
    "categoria": "infra",
    "vagas": 37,
-   "pct": 38.5
-  },
-  {
-   "categoria": "ia",
-   "vagas": 36,
-   "pct": 37.5
+   "pct": 38.9
   },
   {
    "categoria": "bi",
-   "vagas": 35,
-   "pct": 36.5
+   "vagas": 36,
+   "pct": 37.9
   },
   {
    "categoria": "analise",
    "vagas": 33,
-   "pct": 34.4
+   "pct": 34.7
+  },
+  {
+   "categoria": "banco",
+   "vagas": 33,
+   "pct": 34.7
   },
   {
    "categoria": "idioma",
-   "vagas": 25,
-   "pct": 26.0
-  },
-  {
-   "categoria": "gestao",
-   "vagas": 10,
-   "pct": 10.4
+   "vagas": 33,
+   "pct": 34.7
   },
   {
    "categoria": "integracao",
    "vagas": 7,
-   "pct": 7.3
+   "pct": 7.4
   },
   {
-   "categoria": "automacao",
-   "vagas": 1,
-   "pct": 1.0
+   "categoria": "gestao",
+   "vagas": 6,
+   "pct": 6.3
   }
  ],
  "pares_skills_dados": [
   {
    "skill_1": "Python",
    "skill_2": "SQL",
-   "vagas": 57,
-   "pct": 59.4
-  },
-  {
-   "skill_1": "ETL/pipelines de dados",
-   "skill_2": "Python",
-   "vagas": 27,
-   "pct": 28.1
-  },
-  {
-   "skill_1": "ETL/pipelines de dados",
-   "skill_2": "SQL",
-   "vagas": 27,
-   "pct": 28.1
+   "vagas": 53,
+   "pct": 55.8
   },
   {
    "skill_1": "AWS",
    "skill_2": "Python",
-   "vagas": 26,
-   "pct": 27.1
-  },
-  {
-   "skill_1": "AWS",
-   "skill_2": "SQL",
    "vagas": 25,
-   "pct": 26.0
-  },
-  {
-   "skill_1": "Airflow",
-   "skill_2": "Python",
-   "vagas": 25,
-   "pct": 26.0
+   "pct": 26.3
   },
   {
    "skill_1": "Machine Learning",
    "skill_2": "Python",
    "vagas": 24,
-   "pct": 25.0
+   "pct": 25.3
   },
   {
-   "skill_1": "Modelagem de dados",
+   "skill_1": "AWS",
    "skill_2": "SQL",
-   "vagas": 24,
-   "pct": 25.0
+   "vagas": 23,
+   "pct": 24.2
   },
   {
    "skill_1": "Airflow",
-   "skill_2": "SQL",
-   "vagas": 23,
-   "pct": 24.0
-  },
-  {
-   "skill_1": "Modelagem de dados",
    "skill_2": "Python",
    "vagas": 23,
-   "pct": 24.0
+   "pct": 24.2
   },
   {
-   "skill_1": "Python",
-   "skill_2": "Spark",
-   "vagas": 23,
-   "pct": 24.0
-  },
-  {
-   "skill_1": "Estatística",
+   "skill_1": "ETL/pipelines de dados",
    "skill_2": "Python",
-   "vagas": 21,
-   "pct": 21.9
-  },
-  {
-   "skill_1": "Estatística",
-   "skill_2": "SQL",
-   "vagas": 21,
-   "pct": 21.9
+   "vagas": 23,
+   "pct": 24.2
   },
   {
    "skill_1": "Git",
    "skill_2": "SQL",
+   "vagas": 22,
+   "pct": 23.2
+  },
+  {
+   "skill_1": "IA generativa / LLM",
+   "skill_2": "Python",
+   "vagas": 22,
+   "pct": 23.2
+  },
+  {
+   "skill_1": "Python",
+   "skill_2": "Spark",
+   "vagas": 22,
+   "pct": 23.2
+  },
+  {
+   "skill_1": "Airflow",
+   "skill_2": "SQL",
    "vagas": 21,
-   "pct": 21.9
+   "pct": 22.1
+  },
+  {
+   "skill_1": "Git",
+   "skill_2": "Python",
+   "vagas": 21,
+   "pct": 22.1
+  },
+  {
+   "skill_1": "Inglês",
+   "skill_2": "SQL",
+   "vagas": 21,
+   "pct": 22.1
+  },
+  {
+   "skill_1": "ETL/pipelines de dados",
+   "skill_2": "SQL",
+   "vagas": 20,
+   "pct": 21.1
+  },
+  {
+   "skill_1": "Estatística",
+   "skill_2": "SQL",
+   "vagas": 20,
+   "pct": 21.1
   },
   {
    "skill_1": "SQL",
    "skill_2": "Spark",
-   "vagas": 21,
-   "pct": 21.9
+   "vagas": 20,
+   "pct": 21.1
   }
  ],
  "modalidade": [
   {
    "recorte": "dados",
    "modalidade": "remoto",
-   "vagas": 45,
-   "pct_do_recorte": 46.9,
-   "pct_das_informadas": 70.3
+   "vagas": 39,
+   "pct_do_recorte": 41.1,
+   "pct_das_informadas": 61.9
   },
   {
    "recorte": "dados",
    "modalidade": "hibrido",
-   "vagas": 12,
-   "pct_do_recorte": 12.5,
-   "pct_das_informadas": 18.8
+   "vagas": 15,
+   "pct_do_recorte": 15.8,
+   "pct_das_informadas": 23.8
   },
   {
    "recorte": "dados",
    "modalidade": "presencial",
-   "vagas": 7,
-   "pct_do_recorte": 7.3,
-   "pct_das_informadas": 10.9
+   "vagas": 9,
+   "pct_do_recorte": 9.5,
+   "pct_das_informadas": 14.3
   },
   {
    "recorte": "dados",
    "modalidade": "nao_informada",
    "vagas": 32,
-   "pct_do_recorte": 33.3,
+   "pct_do_recorte": 33.7,
    "pct_das_informadas": null
   },
   {
    "recorte": "dados_e_ti",
    "modalidade": "remoto",
-   "vagas": 172,
-   "pct_do_recorte": 41.4,
-   "pct_das_informadas": 65.4
+   "vagas": 143,
+   "pct_do_recorte": 36.8,
+   "pct_das_informadas": 61.4
   },
   {
    "recorte": "dados_e_ti",
    "modalidade": "hibrido",
    "vagas": 48,
-   "pct_do_recorte": 11.6,
-   "pct_das_informadas": 18.3
+   "pct_do_recorte": 12.3,
+   "pct_das_informadas": 20.6
   },
   {
    "recorte": "dados_e_ti",
    "modalidade": "presencial",
-   "vagas": 43,
-   "pct_do_recorte": 10.4,
-   "pct_das_informadas": 16.3
+   "vagas": 42,
+   "pct_do_recorte": 10.8,
+   "pct_das_informadas": 18.0
   },
   {
    "recorte": "dados_e_ti",
    "modalidade": "nao_informada",
-   "vagas": 152,
-   "pct_do_recorte": 36.6,
+   "vagas": 156,
+   "pct_do_recorte": 40.1,
    "pct_das_informadas": null
   },
   {
    "recorte": "todas",
    "modalidade": "remoto",
-   "vagas": 346,
-   "pct_do_recorte": 27.7,
-   "pct_das_informadas": 39.6
+   "vagas": 295,
+   "pct_do_recorte": 25.3,
+   "pct_das_informadas": 36.9
   },
   {
    "recorte": "todas",
    "modalidade": "hibrido",
-   "vagas": 143,
-   "pct_do_recorte": 11.4,
-   "pct_das_informadas": 16.4
+   "vagas": 139,
+   "pct_do_recorte": 11.9,
+   "pct_das_informadas": 17.4
   },
   {
    "recorte": "todas",
    "modalidade": "presencial",
-   "vagas": 384,
-   "pct_do_recorte": 30.7,
-   "pct_das_informadas": 44.0
+   "vagas": 366,
+   "pct_do_recorte": 31.4,
+   "pct_das_informadas": 45.8
   },
   {
    "recorte": "todas",
    "modalidade": "nao_informada",
-   "vagas": 378,
-   "pct_do_recorte": 30.2,
+   "vagas": 364,
+   "pct_do_recorte": 31.3,
    "pct_das_informadas": null
   }
  ],
  "ferramentas_bi": [
   {
+   "skill": "Excel/planilhas",
+   "vagas": 21,
+   "pct": 22.1,
+   "vagas_acessiveis": 12
+  },
+  {
    "skill": "Power BI",
    "vagas": 19,
-   "pct": 19.8,
-   "vagas_acessiveis": 9
+   "pct": 20.0,
+   "vagas_acessiveis": 10
   },
   {
    "skill": "Looker",
-   "vagas": 18,
-   "pct": 18.8,
-   "vagas_acessiveis": 9
-  },
-  {
-   "skill": "Excel/planilhas",
-   "vagas": 17,
-   "pct": 17.7,
-   "vagas_acessiveis": 9
+   "vagas": 13,
+   "pct": 13.7,
+   "vagas_acessiveis": 7
   },
   {
    "skill": "Tableau",
-   "vagas": 17,
-   "pct": 17.7,
-   "vagas_acessiveis": 7
+   "vagas": 12,
+   "pct": 12.6,
+   "vagas_acessiveis": 5
   },
   {
    "skill": "Metabase",
    "vagas": 1,
-   "pct": 1.0,
+   "pct": 1.1,
    "vagas_acessiveis": 0
   },
   {
    "skill": "Qlik",
    "vagas": 1,
-   "pct": 1.0,
+   "pct": 1.1,
    "vagas_acessiveis": 0
   }
  ],
  "bi_combinacoes": [
   {
    "combinacao": "só Power BI",
-   "vagas": 6,
-   "pct": 6.3
+   "vagas": 8,
+   "pct": 8.4
   },
   {
    "combinacao": "só Looker",
    "vagas": 3,
-   "pct": 3.1
+   "pct": 3.2
   },
   {
    "combinacao": "só Tableau",
    "vagas": 1,
-   "pct": 1.0
+   "pct": 1.1
   },
   {
    "combinacao": "duas ou mais",
-   "vagas": 16,
-   "pct": 16.7
+   "vagas": 11,
+   "pct": 11.6
   },
   {
    "combinacao": "nenhuma das três",
-   "vagas": 70,
-   "pct": 72.9
+   "vagas": 72,
+   "pct": 75.8
   }
  ],
  "evolucao_semanal": [
@@ -905,90 +900,107 @@
    "dados_encerradas": 0,
    "todas_vistas": 1481,
    "todas_novas": 1481,
-   "todas_encerradas": 25
+   "todas_encerradas": 24
   },
   {
    "semana": "2026-11-16",
    "dados_vistas": 91,
    "dados_novas": 2,
    "dados_encerradas": 11,
-   "todas_vistas": 1479,
+   "todas_vistas": 1480,
    "todas_novas": 23,
-   "todas_encerradas": 228
+   "todas_encerradas": 226
   },
   {
    "semana": "2026-11-23",
    "dados_vistas": 93,
    "dados_novas": 13,
    "dados_encerradas": 12,
-   "todas_vistas": 1399,
+   "todas_vistas": 1402,
    "todas_novas": 148,
-   "todas_encerradas": 287
+   "todas_encerradas": 283
   },
   {
    "semana": "2026-11-30",
    "dados_vistas": 96,
    "dados_novas": 15,
-   "dados_encerradas": 0,
-   "todas_vistas": 1251,
+   "dados_encerradas": 11,
+   "todas_vistas": 1258,
    "todas_novas": 139,
+   "todas_encerradas": 225
+  },
+  {
+   "semana": "2026-12-07",
+   "dados_vistas": 95,
+   "dados_novas": 10,
+   "dados_encerradas": 0,
+   "todas_vistas": 1164,
+   "todas_novas": 131,
    "todas_encerradas": 0
   }
  ],
  "idade_vagas_dados": [
   {
    "faixa": "até 7 dias",
-   "vagas": 15,
-   "pct": 15.6
+   "vagas": 13,
+   "pct": 13.7
   },
   {
    "faixa": "8 a 30 dias",
-   "vagas": 15,
-   "pct": 15.6
+   "vagas": 24,
+   "pct": 25.3
   },
   {
    "faixa": "31 a 90 dias",
-   "vagas": 38,
-   "pct": 39.6
+   "vagas": 33,
+   "pct": 34.7
   },
   {
    "faixa": "mais de 90 dias",
-   "vagas": 28,
-   "pct": 29.2
+   "vagas": 25,
+   "pct": 26.3
   }
  ],
  "empresas_dados": [
   {
    "empresa": "CI&T",
    "fonte": "lever",
-   "vagas_dados": 21,
-   "dados_acessiveis": 7,
-   "vagas_ti": 62,
-   "vagas_total": 97
+   "vagas_dados": 18,
+   "dados_acessiveis": 4,
+   "vagas_ti": 40,
+   "vagas_total": 72
   },
   {
    "empresa": "QuintoAndar",
    "fonte": "greenhouse",
-   "vagas_dados": 13,
+   "vagas_dados": 14,
    "dados_acessiveis": 0,
-   "vagas_ti": 17,
-   "vagas_total": 71
+   "vagas_ti": 14,
+   "vagas_total": 69
   },
   {
    "empresa": "BTG Pactual",
    "fonte": "greenhouse",
-   "vagas_dados": 12,
-   "dados_acessiveis": 6,
-   "vagas_ti": 86,
-   "vagas_total": 217
+   "vagas_dados": 13,
+   "dados_acessiveis": 7,
+   "vagas_ti": 88,
+   "vagas_total": 229
   },
   {
    "empresa": "C6 Bank",
    "fonte": "greenhouse",
-   "vagas_dados": 7,
+   "vagas_dados": 8,
    "dados_acessiveis": 2,
-   "vagas_ti": 26,
-   "vagas_total": 158
+   "vagas_ti": 28,
+   "vagas_total": 168
+  },
+  {
+   "empresa": "Inter",
+   "fonte": "greenhouse",
+   "vagas_dados": 7,
+   "dados_acessiveis": 0,
+   "vagas_ti": 41,
+   "vagas_total": 72
   },
   {
    "empresa": "Power Digital Marketing",
@@ -996,15 +1008,15 @@
    "vagas_dados": 7,
    "dados_acessiveis": 6,
    "vagas_ti": 0,
-   "vagas_total": 71
+   "vagas_total": 65
   },
   {
-   "empresa": "Inter",
+   "empresa": "EBANX",
    "fonte": "greenhouse",
-   "vagas_dados": 6,
+   "vagas_dados": 5,
    "dados_acessiveis": 0,
-   "vagas_ti": 42,
-   "vagas_total": 79
+   "vagas_ti": 5,
+   "vagas_total": 22
   },
   {
    "empresa": "XP Inc.",
@@ -1012,23 +1024,7 @@
    "vagas_dados": 5,
    "dados_acessiveis": 4,
    "vagas_ti": 3,
-   "vagas_total": 96
-  },
-  {
-   "empresa": "Brex",
-   "fonte": "greenhouse",
-   "vagas_dados": 4,
-   "dados_acessiveis": 2,
-   "vagas_ti": 20,
-   "vagas_total": 69
-  },
-  {
-   "empresa": "EBANX",
-   "fonte": "greenhouse",
-   "vagas_dados": 4,
-   "dados_acessiveis": 0,
-   "vagas_ti": 5,
-   "vagas_total": 21
+   "vagas_total": 94
   },
   {
    "empresa": "Wildlife Studios",
@@ -1036,15 +1032,15 @@
    "vagas_dados": 4,
    "dados_acessiveis": 3,
    "vagas_ti": 3,
-   "vagas_total": 15
+   "vagas_total": 12
   },
   {
-   "empresa": "Stone",
+   "empresa": "Brex",
    "fonte": "greenhouse",
-   "vagas_dados": 3,
+   "vagas_dados": 2,
    "dados_acessiveis": 0,
-   "vagas_ti": 2,
-   "vagas_total": 178
+   "vagas_ti": 20,
+   "vagas_total": 54
   },
   {
    "empresa": "Jusbrasil",
@@ -1055,31 +1051,57 @@
    "vagas_total": 6
   },
   {
+   "empresa": "Stone",
+   "fonte": "greenhouse",
+   "vagas_dados": 2,
+   "dados_acessiveis": 0,
+   "vagas_ti": 3,
+   "vagas_total": 143
+  },
+  {
+   "empresa": "VTEX",
+   "fonte": "greenhouse",
+   "vagas_dados": 2,
+   "dados_acessiveis": 2,
+   "vagas_ti": 7,
+   "vagas_total": 14
+  },
+  {
    "empresa": "Wellhub (Gympass)",
    "fonte": "greenhouse",
    "vagas_dados": 2,
    "dados_acessiveis": 1,
-   "vagas_ti": 14,
-   "vagas_total": 37
-  },
-  {
-   "empresa": "Arco Educação",
-   "fonte": "greenhouse",
-   "vagas_dados": 1,
-   "dados_acessiveis": 0,
-   "vagas_ti": 4,
-   "vagas_total": 27
+   "vagas_ti": 15,
+   "vagas_total": 33
   },
   {
    "empresa": "Getnet",
    "fonte": "greenhouse",
    "vagas_dados": 1,
    "dados_acessiveis": 1,
-   "vagas_ti": 3,
-   "vagas_total": 13
+   "vagas_ti": 4,
+   "vagas_total": 15
   }
  ],
  "vagas_entrada": [
+  {
+   "area": "dados",
+   "senioridade": "estagio",
+   "empresa": "VTEX",
+   "titulo": "Data Intern",
+   "modalidade": "nao_informada",
+   "publicada_em": "2026-12-03",
+   "url": "https://job-boards.greenhouse.io/vtex/jobs/6279873004"
+  },
+  {
+   "area": "dados",
+   "senioridade": "junior",
+   "empresa": "BTG Pactual",
+   "titulo": "Analista de Operações Jr | Enterprise Data Management (EDM)",
+   "modalidade": "presencial",
+   "publicada_em": "2026-12-03",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6277313004"
+  },
   {
    "area": "dados",
    "senioridade": "junior",
@@ -1092,20 +1114,11 @@
   {
    "area": "dados",
    "senioridade": "junior",
-   "empresa": "CI&T",
-   "titulo": "Data Developer Jr, Brazil",
-   "modalidade": "remoto",
-   "publicada_em": "2026-11-30",
-   "url": "https://jobs.lever.co/ciandt/d1dc0a9d-6fd5-4ab1-b8cd-1f0d24376c20"
-  },
-  {
-   "area": "ti",
-   "senioridade": "estagio",
-   "empresa": "BTG Pactual",
-   "titulo": "Estágio Short Job - IT Automation",
-   "modalidade": "remoto",
-   "publicada_em": "2026-11-30",
-   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6269255004"
+   "empresa": "C6 Bank",
+   "titulo": "Analista de Planejamento de Cobrança Júnior | Inteligência e Insights",
+   "modalidade": "presencial",
+   "publicada_em": "2026-12-03",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4760287005"
   },
   {
    "area": "ti",
@@ -1218,15 +1231,6 @@
   {
    "area": "ti",
    "senioridade": "junior",
-   "empresa": "Neon",
-   "titulo": "Analista de Suporte Júnior | Afirmativa para PCD's",
-   "modalidade": "presencial",
-   "publicada_em": "2026-11-10",
-   "url": "https://jobs.lever.co/neon/6a8a25c3-5e0c-4761-a066-57db5c0e5948"
-  },
-  {
-   "area": "ti",
-   "senioridade": "junior",
    "empresa": "Wildlife Studios",
    "titulo": "Junior IT Support Analyst",
    "modalidade": "nao_informada",
@@ -1246,23 +1250,23 @@
  "qualidade": [
   {
    "indicador": "vagas de dados sem nenhuma skill reconhecida",
-   "vagas": 5,
-   "pct": 5.2
+   "vagas": 3,
+   "pct": 3.2
   },
   {
    "indicador": "vagas de dados sem nível no título",
-   "vagas": 32,
-   "pct": 33.3
+   "vagas": 27,
+   "pct": 28.4
   },
   {
    "indicador": "vagas de dados com modalidade lida na descrição",
-   "vagas": 24,
-   "pct": 25.0
+   "vagas": 26,
+   "pct": 27.4
   },
   {
    "indicador": "vagas de dados sem modalidade",
    "vagas": 32,
-   "pct": 33.3
+   "pct": 33.7
   }
  ]
 }

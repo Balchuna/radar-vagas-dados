@@ -1268,5 +1268,179 @@
    "vagas": 32,
    "pct": 33.7
   }
+ ],
+ "recortes_entrada": [
+  {
+   "skill": "APIs REST",
+   "explicitas": 0,
+   "verificar": 1
+  },
+  {
+   "skill": "AWS",
+   "explicitas": 0,
+   "verificar": 6
+  },
+  {
+   "skill": "Airflow",
+   "explicitas": 0,
+   "verificar": 4
+  },
+  {
+   "skill": "Azure",
+   "explicitas": 0,
+   "verificar": 2
+  },
+  {
+   "skill": "CI/CD",
+   "explicitas": 0,
+   "verificar": 3
+  },
+  {
+   "skill": "Data Warehouse/Lake",
+   "explicitas": 0,
+   "verificar": 4
+  },
+  {
+   "skill": "Databricks",
+   "explicitas": 0,
+   "verificar": 5
+  },
+  {
+   "skill": "ETL/pipelines de dados",
+   "explicitas": 0,
+   "verificar": 7
+  },
+  {
+   "skill": "Estatística",
+   "explicitas": 2,
+   "verificar": 11
+  },
+  {
+   "skill": "Excel/planilhas",
+   "explicitas": 3,
+   "verificar": 9
+  },
+  {
+   "skill": "GCP",
+   "explicitas": 1,
+   "verificar": 2
+  },
+  {
+   "skill": "Git",
+   "explicitas": 0,
+   "verificar": 7
+  },
+  {
+   "skill": "Go",
+   "explicitas": 0,
+   "verificar": 1
+  },
+  {
+   "skill": "Google Analytics",
+   "explicitas": 0,
+   "verificar": 7
+  },
+  {
+   "skill": "IA generativa / LLM",
+   "explicitas": 0,
+   "verificar": 5
+  },
+  {
+   "skill": "Inglês",
+   "explicitas": 2,
+   "verificar": 9
+  },
+  {
+   "skill": "JSON",
+   "explicitas": 0,
+   "verificar": 2
+  },
+  {
+   "skill": "Java",
+   "explicitas": 0,
+   "verificar": 1
+  },
+  {
+   "skill": "JavaScript",
+   "explicitas": 0,
+   "verificar": 2
+  },
+  {
+   "skill": "Kafka",
+   "explicitas": 0,
+   "verificar": 1
+  },
+  {
+   "skill": "Looker",
+   "explicitas": 0,
+   "verificar": 7
+  },
+  {
+   "skill": "Machine Learning",
+   "explicitas": 0,
+   "verificar": 3
+  },
+  {
+   "skill": "Modelagem de dados",
+   "explicitas": 0,
+   "verificar": 4
+  },
+  {
+   "skill": "Power BI",
+   "explicitas": 2,
+   "verificar": 8
+  },
+  {
+   "skill": "Python",
+   "explicitas": 3,
+   "verificar": 16
+  },
+  {
+   "skill": "Redshift",
+   "explicitas": 0,
+   "verificar": 1
+  },
+  {
+   "skill": "SQL",
+   "explicitas": 2,
+   "verificar": 16
+  },
+  {
+   "skill": "Snowflake",
+   "explicitas": 0,
+   "verificar": 3
+  },
+  {
+   "skill": "Spark",
+   "explicitas": 0,
+   "verificar": 4
+  },
+  {
+   "skill": "Tableau",
+   "explicitas": 0,
+   "verificar": 5
+  },
+  {
+   "skill": "Terraform/IaC",
+   "explicitas": 0,
+   "verificar": 1
+  },
+  {
+   "skill": "VBA",
+   "explicitas": 0,
+   "verificar": 2
+  },
+  {
+   "skill": "dbt",
+   "explicitas": 0,
+   "verificar": 4
+  }
+ ],
+ "fontes_pendentes": [
+  {
+   "empresa": "thoughtworks",
+   "status": "nao_encontrada",
+   "mantidas": 0
+  }
  ]
 }

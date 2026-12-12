@@ -1,5 +1,9 @@
 # Radar de Vagas de Dados e TI
 
+[Comparar competências por nível](https://balchuna.github.io/radar-vagas-dados/)
+
+Estágio e júnior explícitos têm um recorte próprio. Os anúncios sem senioridade ficam separados para revisão. A cobertura informa falhas da coleta. A comparação histórica ampliada continua disponível abaixo, com o mesmo critério de agrupamento anterior.
+
 Toda semana, este projeto coleta as vagas de dados e TI de 31 empresas pelas APIs públicas de recrutamento, guarda os dados num banco SQLite e publica uma página com os resultados. As análises ficam todas num arquivo SQL.
 
 ![Topo da página: números principais e frases-resumo](docs/img/topo.png)

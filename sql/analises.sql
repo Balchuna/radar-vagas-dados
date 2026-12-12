@@ -15,7 +15,7 @@
 
 -- nome: _preparar
 CREATE TEMP VIEW IF NOT EXISTS v_ativas AS
-SELECT v.*,
+SELECT v.*, e.slug AS empresa_slug,
        e.nome AS empresa,
        f.nome AS fonte,
        CASE WHEN v.senioridade IN ('estagio', 'junior', 'nao_informada') THEN 'acessivel'
@@ -304,3 +304,18 @@ UNION ALL
 SELECT 'vagas de dados sem modalidade', COUNT(*),
        ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM v_dados), 1)
 FROM v_dados WHERE modalidade = 'nao_informada';
+
+-- nome: recortes_entrada
+-- Mesma janela e denominadores independentes, inclusive vagas sem skill.
+SELECT s.skill,
+       SUM(d.senioridade IN ('junior','estagio')) AS explicitas,
+       SUM(d.senioridade = 'nao_informada') AS verificar
+FROM v_dados_skill s JOIN v_dados d ON d.id = s.vaga_id
+WHERE d.grupo_nivel = 'acessivel'
+GROUP BY s.skill ORDER BY s.skill;
+
+-- nome: fontes_pendentes
+SELECT c.empresa, c.status, COUNT(d.id) AS mantidas
+FROM coletas c LEFT JOIN v_dados d ON d.empresa_slug = c.empresa AND d.fonte = c.fonte
+WHERE c.execucao = (SELECT MAX(execucao) FROM coletas) AND c.status <> 'ok'
+GROUP BY c.empresa, c.status;

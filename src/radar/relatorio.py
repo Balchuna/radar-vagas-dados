@@ -140,7 +140,7 @@ def _frases(d: dict) -> list[str]:
     claras = [l for l in d["skills_por_nivel_dados"] if l["diferenca_clara"]]
     if claras:
         lista = ", ".join(f"{_e(l['skill'])} ({sinal(l['diferenca_pp'])} p.p.)" for l in claras)
-        frases.append(f"Diferenças entre vagas de entrada e de pleno para cima maiores que a margem de erro: {lista}.")
+        frases.append(f"Diferenças entre o grupo ampliado (entrada ou sem nível) e vagas de pleno para cima maiores que a margem de erro: {lista}.")
     return frases
 
 
@@ -162,11 +162,23 @@ def montar_html(d: dict) -> str:
     blocos = "".join([
         _bloco("Vagas abertas acompanhadas", inteiro(p["vagas_ativas"]), f"em {inteiro(p['empresas_com_vaga'])} empresas"),
         _bloco("Vagas de dados", inteiro(p["vagas_dados"]), f"e {inteiro(p['vagas_ti'])} de TI"),
-        _bloco("Dados: entrada ou sem nível", inteiro(p["vagas_dados_acessiveis"]),
-               f"{inteiro(p['vagas_dados_junior_estagio'])} {plural(p['vagas_dados_junior_estagio'], 'diz', 'dizem')} estágio ou júnior"),
-        _bloco("Data da coleta", data_br(p["ultima_coleta"]),
-               f"{inteiro(p['execucoes'])} {plural(p['execucoes'], 'execução', 'execuções')} desde {data_br(p['primeira_coleta'])}"),
+        _bloco("Estágio ou júnior", inteiro(p["vagas_dados_junior_estagio"]), "nível explícito no título"),
+        _bloco("Verificar requisitos", inteiro(p["vagas_dados_acessiveis"] - p["vagas_dados_junior_estagio"]),
+               "sem nível no título"),
     ])
+    avisos = "; ".join(f"{_e(l['empresa'])} ({l['mantidas']} vagas de dados mantidas da coleta anterior)"
+                       for l in d["fontes_pendentes"])
+    cobertura = f"{p['empresas_ok']} de {p['empresas_consultadas']} empresas responderam."
+    if avisos:
+        cobertura += " Sem atualização nesta rodada: " + avisos + "."
+
+    def ranking(campo, total):
+        itens = sorted(d["recortes_entrada"], key=lambda r: (-r[campo], r["skill"]))
+        return "".join(
+            f'<li><span>{_e(r["skill"])}</span><meter min="0" max="{total}" value="{r[campo]}"></meter>'
+            f'<b>{r[campo]}/{total} · {pct(100*r[campo]/total)}</b></li>'
+            for r in [row for row in itens if row[campo]][:6] if total
+        ) or "<li>Sem competências identificadas neste recorte.</li>"
 
     def skill_pct(chave="pct"):
         return lambda l: pct(l[chave])
@@ -231,6 +243,9 @@ def montar_html(d: dict) -> str:
         "data_coleta": data_br(p["ultima_coleta"]),
         "abertura": abertura,
         "blocos": blocos,
+        "cobertura": cobertura,
+        "estrito": ranking("explicitas", p["vagas_dados_junior_estagio"]),
+        "verificar": ranking("verificar", p["vagas_dados_acessiveis"]-p["vagas_dados_junior_estagio"]),
         "frases": "".join(f"<li>{f}</li>" for f in _frases(d)),
         "vagas_dados": inteiro(p["vagas_dados"]),
         "vagas_acessiveis": inteiro(p["vagas_dados_acessiveis"]),

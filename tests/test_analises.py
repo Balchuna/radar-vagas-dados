@@ -129,3 +129,10 @@ def test_arquivo_real_tem_as_consultas_que_o_relatorio_usa():
     nomes = set(analises.carregar())
     assert {"_preparar", "panorama", "top_skills_dados", "skills_por_nivel_dados", "modalidade", "ferramentas_bi",
             "bi_combinacoes", "evolucao_semanal", "vagas_entrada", "qualidade"} <= nomes
+
+def test_separar_sem_nivel(resultado):
+    recorte = resultado["recortes_entrada"]
+    assert {r["skill"]: r["explicitas"] for r in recorte} == {"Looker": 1, "Power BI": 2, "Python": 2, "SQL": 3}
+    assert all(r["verificar"] == 0 for r in recorte)  # A4 não tem skills
+    assert all(0 <= r["explicitas"] <= 3 and 0 <= r["verificar"] <= 1 for r in recorte)
+    assert resultado["fontes_pendentes"] == []

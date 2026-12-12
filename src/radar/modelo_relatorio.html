@@ -111,6 +111,29 @@
   footer ul { padding-left: 20px; }
   footer li { margin: 4px 0; }
   code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+
+  .pagina{max-width:1080px}
+  .sobretitulo{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--eixo);margin-bottom:28px}
+  h1{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.04em;line-height:1.05}
+  .blocos{gap:0;border-block:1px solid var(--eixo);padding-block:12px}
+  .bloco{background:transparent;border:0;padding:12px}
+  .bloco .valor{font-size:clamp(28px,4vw,42px);font-variant-numeric:tabular-nums}
+  .recortes{margin:28px 0;padding:24px;background:var(--superficie);border:1px solid var(--borda);border-radius:14px}
+  .recortes h2{margin:0 0 8px;font-size:26px;line-height:1.18}
+  .recortes label{display:inline-block;padding:10px 12px;cursor:pointer}
+  .recortes input:checked+label{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--serie-1)}
+  .recortes ul{list-style:none;padding:0}
+  .recortes li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr 124px;align-items:center;gap:12px;padding:8px 0}
+  .recortes b{text-align:right;font-variant-numeric:tabular-nums}
+  .recortes meter{width:100%;height:20px}
+  .recortes meter::-webkit-meter-optimum-value{background:var(--serie-1)}
+  #estrito:checked~.verificar,#verificar:checked~.estrito{display:none}
+  @media(max-width:620px){
+    .recortes{padding:16px}
+    .recortes li{grid-template-columns:1fr auto;gap:4px}
+    .recortes meter{grid-row:2;grid-column:1/-1}
+    .recortes b{font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -122,6 +145,15 @@
   </header>
 
   <div class="blocos">{{blocos}}</div>
+  <p class="explica">{{cobertura}}</p>
+  <section class="recortes">
+    <h2>O que estudar para uma vaga de entrada?</h2>
+    <p>Compare as seis competências mais citadas em cada grupo. Título sem nível exige leitura dos requisitos. Amostras pequenas mudam muito com uma única vaga.</p>
+    <input type="radio" id="estrito" name="nivel" checked><label for="estrito">Estágio ou júnior</label>
+    <input type="radio" id="verificar" name="nivel"><label for="verificar">Sem nível informado</label>
+    <ul class="estrito">{{estrito}}</ul><ul class="verificar">{{verificar}}</ul>
+    <a href="#entrada">Ver vagas com nível de entrada explícito</a>
+  </section>
   <ul class="frases">{{frases}}</ul>
 
   <section class="cartao" id="skills">
@@ -132,8 +164,8 @@
   </section>
 
   <section class="cartao" id="nivel">
-    <h2>Vagas de entrada pedem coisas diferentes?</h2>
-    <p class="explica">Compara as {{vagas_acessiveis}} vagas de dados de estágio, júnior ou sem nível no título (as que, em tese, aceitam quem está começando) com as {{vagas_pleno}} de pleno para cima. Só entram skills citadas em pelo menos 10 vagas de dados. No topo, as mais típicas das vagas de entrada.</p>
+    <h2>Como o grupo ampliado se compara às vagas de pleno em diante?</h2>
+    <p class="explica">Compara as {{vagas_acessiveis}} vagas de dados de estágio, júnior ou sem nível no título com as {{vagas_pleno}} de pleno para cima. Só entram skills citadas em pelo menos 10 vagas de dados. No topo, as mais típicas desse grupo ampliado.</p>
     <ul class="legenda" aria-hidden="true"><li><i style="background: var(--serie-1)"></i>Estágio, júnior ou sem nível</li><li><i style="background: var(--serie-2)"></i>Pleno, sênior ou liderança</li></ul>
     <div class="grafico" style="height: {{altura_nivel}}px"><canvas id="graf-nivel" role="img" aria-label="Barras agrupadas: percentual de cada skill nas vagas de entrada e nas de pleno para cima. Os valores estão na tabela abaixo."></canvas></div>
     <p class="explica" style="margin-top: 14px">As amostras são pequenas. A coluna "margem" da tabela é a margem de erro aproximada da diferença (95%). Diferença menor que a margem pode ser só acaso.</p>

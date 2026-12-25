@@ -31,7 +31,7 @@ The first version compared about 25 skills between two groups and reported every
 
 There was a second problem. When a skill had 0 mentions in the small group, the margin formula assumed zero variance and shrank, so the weakest evidence looked the strongest.
 
-A code review with Claude Code caught both. The page now uses Fisher's exact test with a Benjamini-Hochberg correction, and every published week was reprocessed. Nothing passed, in any week. The page now says so, and also warns when one company supplies 30% or more of the entry-level group. The code is in [`relatorio.py`](src/radar/relatorio.py) and the reasoning in [decision 22](docs/DECISOES.md).
+A later code review caught both. The page now uses Fisher's exact test with a Benjamini-Hochberg correction, and every published week was reprocessed. Nothing passed, in any week. The page now says so, and also warns when one company supplies 30% or more of the entry-level group. The code is in [`relatorio.py`](src/radar/relatorio.py) and the reasoning in [decision 22](docs/DECISOES.md).
 
 ## How it works
 
@@ -66,6 +66,6 @@ python -m pytest -q
 
 ## Built with
 
-Python, requests, SQLite, SQL (CTEs and window functions), Chart.js, pytest, GitHub Actions. Built with AI assistance (Claude Code).
+Python, requests, SQLite, SQL (CTEs and window functions), Chart.js, pytest, GitHub Actions. Built with AI assistance.
 
 [MIT](LICENSE) for the code. The postings belong to the companies that published them.

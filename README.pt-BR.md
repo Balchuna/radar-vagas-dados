@@ -8,7 +8,7 @@ Estágio e júnior explícitos têm um recorte próprio. Os anúncios sem senior
 
 Toda semana, este projeto coleta as vagas de dados e TI de 31 empresas pelas APIs públicas de recrutamento, guarda os dados num banco SQLite e publica uma página com os resultados. As análises ficam todas num arquivo SQL.
 
-![Topo da página: números principais e frases-resumo](docs/img/topo.png)
+[![Cada coluna é uma vaga de dados aberta e cada bloco, uma skill citada; as que você sabe se acendem](docs/img/topo.png)](https://balchuna.github.io/radar-vagas-dados/)
 
 ## A pergunta
 

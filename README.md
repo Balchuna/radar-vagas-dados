@@ -8,7 +8,7 @@ A weekly pipeline reads the public job boards of 31 companies, stores the postin
 
 [**Open the live dashboard**](https://balchuna.github.io/radar-vagas-dados/) (in Portuguese) · [All the SQL](sql/analises.sql) · [Decision log](docs/DECISOES.md) (in Portuguese)
 
-![Top of the dashboard, with the date of the last collection and four headline numbers](docs/img/topo.png)
+[![Each column is an open data posting and each block a skill it mentions; the ones you know are lit](docs/img/topo.png)](https://balchuna.github.io/radar-vagas-dados/)
 
 ## What it found
 

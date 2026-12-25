@@ -30,7 +30,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .recortes meter::-webkit-meter-bar{background:var(--panel);border:0;border-radius:2px}
 .recortes meter::-webkit-meter-optimum-value{background:var(--serie-1);border-radius:2px}
 #estrito:checked~.verificar,#verificar:checked~.estrito{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+:root{--vazio:#dedccf}[data-theme=dark]{--vazio:#343834}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 30px}
 .chips button{border:1px solid var(--line);background:none;border-radius:20px;padding:7px 13px;font-weight:600;font-size:15px}
 .chips button small{font:500 12px var(--mono);color:var(--dim);margin-left:5px}
 .chips button:hover{border-color:var(--fg)}
@@ -58,13 +59,14 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <p class="lead">Cada coluna é uma vaga de dados aberta agora, e cada bloco é uma skill que ela cita. Os blocos que você já domina se acendem.</p>
 </div>
 <section aria-label="Quais vagas cabem">
+  <p class="micro">As seis skills mais citadas já vêm marcadas. Troque pelas suas.</p>
   <div class="chips" id="skills-suas" role="group" aria-label="Skills que você sabe"></div>
   <div class="placar">
     <div class="foco"><b id="cabem"></b><span id="cabem-t" role="status"></span></div>
     <div><b id="media"></b><span>das skills citadas, em média</span></div>
   </div>
   <div class="quadro" id="qc"><canvas id="campo" aria-hidden="true"></canvas><div class="dica"></div></div>
-  <label for="corte" class="micro" id="corte-t"></label><input type="range" id="corte" min="30" max="100" step="5" value="70">
+  <label for="corte" class="micro" id="corte-t"></label><input type="range" id="corte" min="30" max="100" step="5" value="50">
   <div class="barra" id="filtros"></div>
   <div class="duas">
     <div><h3>As vagas mais próximas de você</h3><ul class="cabe" id="lista"></ul></div>
@@ -173,7 +175,7 @@ const NIVEL = {estagio: 'estágio', junior: 'júnior', pleno: 'pleno', senior: '
 const MODO = {remoto: 'remoto', hibrido: 'híbrido', presencial: 'presencial', nao_informada: 'modalidade não informada'};
 const citadas = {}; VAGAS.forEach(v => v.skills.forEach(s => citadas[s] = (citadas[s] || 0) + 1));
 const ordem = Object.keys(citadas).sort((a, b) => citadas[b] - citadas[a] || a.localeCompare(b));
-let sei = new Set(ordem.slice(0, 2)), abertas = false, filtro = {nivel: false, remoto: false}, alvo = null, colunas = [];
+let sei = new Set(ordem.slice(0, 6)), abertas = false, filtro = {nivel: false, remoto: false}, alvo = null, colunas = [];
 try { const g = JSON.parse(localStorage.getItem('radar-skills')); if (g) sei = new Set(g.filter(s => citadas[s])); } catch {}
 const cobre = (v, mais) => v.skills.filter(s => sei.has(s) || s === mais).length / v.skills.length;
 const corte = () => $('#corte').value / 100;
@@ -194,7 +196,7 @@ function campo(vagas) {
     const ok = cobre(v) >= corte(), x = i * passo; if (ok) ultima = i;
     [...v.skills].sort((a, b) => sei.has(b) - sei.has(a)).forEach((s, k) => {
       const y = chao - (k + 1) * (h + vao);
-      c.fillStyle = cor(sei.has(s) ? ok ? 'accent' : 'calm2' : 'panel'); c.fillRect(x, y, passo - vao, h);
+      c.fillStyle = cor(sei.has(s) ? ok ? 'accent' : 'calm2' : 'vazio'); c.fillRect(x, y, passo - vao, h);
     });
     if (alvo === v) { c.strokeStyle = cor('fg'); c.lineWidth = 2; c.strokeRect(x - 1, chao - v.skills.length * (h + vao) - 2, passo - vao + 2, v.skills.length * (h + vao) + 2); }
   });

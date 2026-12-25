@@ -1,9 +1,9 @@
 {
  "panorama": [
   {
-   "ultima_coleta": "2026-12-25T12:53:29+00:00",
+   "ultima_coleta": "2026-12-25T14:55:03+00:00",
    "primeira_coleta": "2026-11-14T02:38:49+00:00",
-   "execucoes": 9,
+   "execucoes": 10,
    "dias_com_coleta": 8,
    "empresas_consultadas": 31,
    "empresas_ok": 30,
@@ -1241,6 +1241,656 @@
    "indicador": "vagas de dados sem modalidade",
    "vagas": 29,
    "pct": 35.8
+  }
+ ],
+ "vagas_dados": [
+  {
+   "titulo": "Analista Senior Analytics | Jurídico",
+   "empresa": "BTG Pactual",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6269230004",
+   "skills": "AWS|Estatística|Excel/planilhas|SQL"
+  },
+  {
+   "titulo": "Analista de Dados",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "presencial",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6167525004",
+   "skills": "AWS|Estatística|Inglês|Power BI|Python|SQL"
+  },
+  {
+   "titulo": "Analista de Finanças Gerencial & Analytics",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=5820279004",
+   "skills": "Excel/planilhas|Python|VBA"
+  },
+  {
+   "titulo": "Analista de Operações Jr | Enterprise Data Management (EDM)",
+   "empresa": "BTG Pactual",
+   "senioridade": "junior",
+   "modalidade": "presencial",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6277313004",
+   "skills": "Excel/planilhas|Inglês|Python"
+  },
+  {
+   "titulo": "Analytics Engineer | Dados & IA",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6219215004",
+   "skills": "AWS|Airflow|CI/CD|Data Warehouse/Lake|ETL/pipelines de dados|Git|Modelagem de dados|Python|SQL"
+  },
+  {
+   "titulo": "Cientista de Dados | BTG Empresas",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6141521004",
+   "skills": "Estatística|Machine Learning|Python|SQL"
+  },
+  {
+   "titulo": "Cientista de Dados | Pricing",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295504004",
+   "skills": "AWS|Airflow|Estatística|Machine Learning|Python|SQL|Spark|Testes A/B"
+  },
+  {
+   "titulo": "Cientista de Dados | Risco de Crédito",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295506004",
+   "skills": "AWS|Airflow|Estatística|Machine Learning|Python|SQL|Spark"
+  },
+  {
+   "titulo": "Coordenador de People Analytics",
+   "empresa": "BTG Pactual",
+   "senioridade": "lideranca",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=5526914004",
+   "skills": "IA generativa / LLM|Inglês|Machine Learning|Modelagem de dados|Power BI|Python|SAP|SQL"
+  },
+  {
+   "titulo": "Data Scientist GenAI Specialist",
+   "empresa": "BTG Pactual",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6299469004",
+   "skills": "APIs REST|AWS|Azure|GCP|Git|IA generativa / LLM|Machine Learning|Python|SQL"
+  },
+  {
+   "titulo": "Data Scientist for GenAI",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295510004",
+   "skills": "AWS|Azure|GCP|Git|IA generativa / LLM|Machine Learning|Python|SQL"
+  },
+  {
+   "titulo": "Desenvolvedor(a) Sênior de Research e Dados de Mercado | Digital Equites",
+   "empresa": "BTG Pactual",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6268453004",
+   "skills": "APIs REST|C#|Estatística|IA generativa / LLM|JavaScript|Machine Learning|Python"
+  },
+  {
+   "titulo": "Engenheiro de Dados",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "hibrido",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6291964004",
+   "skills": "AWS|Airflow|Data Warehouse/Lake|Git|IA generativa / LLM|Kafka|Python|Redshift|SQL|Spark"
+  },
+  {
+   "titulo": "Engenheiro(a) de Software Full Stack .NET/C# Pleno/Sênior | Portfolio Analytics Management",
+   "empresa": "BTG Pactual",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6275060004",
+   "skills": "APIs REST|AWS|Azure|C#|CI/CD|Kafka|Kubernetes|MongoDB|Redis|SQL|SQL Server|Scrum/Ágil"
+  },
+  {
+   "titulo": "Especialista Cientista de Dados - Consumer Finance",
+   "empresa": "BTG Pactual",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6286838004",
+   "skills": "AWS|Estatística|IA generativa / LLM|Machine Learning|Python|SQL"
+  },
+  {
+   "titulo": "Machine Learning Engineer Especialista | Foundation Models",
+   "empresa": "BTG Pactual",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295508004",
+   "skills": "AWS|CI/CD|Estatística|Inglês|Machine Learning|Spark"
+  },
+  {
+   "titulo": "Machine Learning Engineer | Foundation Models",
+   "empresa": "BTG Pactual",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://carreiras.btgpactual.com/vagas?gh_jid=6295502004",
+   "skills": "AWS|Airflow|CI/CD|Docker/contêineres|Estatística|Inglês|Machine Learning|Python|SQL|Spark"
+  },
+  {
+   "titulo": "Data Scientist II, Applied ML",
+   "empresa": "Brex",
+   "senioridade": "pleno",
+   "modalidade": "nao_informada",
+   "url": "https://www.brex.com/careers/8735070002?gh_jid=8735070002",
+   "skills": "Estatística|Machine Learning|Python|SQL|Testes A/B"
+  },
+  {
+   "titulo": "Data Scientist II, Applied ML",
+   "empresa": "Brex",
+   "senioridade": "pleno",
+   "modalidade": "nao_informada",
+   "url": "https://www.brex.com/careers/8783482002?gh_jid=8783482002",
+   "skills": "Estatística|Machine Learning|Python|SQL|Testes A/B"
+  },
+  {
+   "titulo": "Enterprise Risk Analytics Senior Analyst",
+   "empresa": "Brex",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://www.brex.com/careers/8989804002?gh_jid=8989804002",
+   "skills": "Python|SQL|Snowflake"
+  },
+  {
+   "titulo": "Enterprise Risk Analytics Senior Analyst",
+   "empresa": "Brex",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://www.brex.com/careers/8989831002?gh_jid=8989831002",
+   "skills": "Python|SQL|Snowflake"
+  },
+  {
+   "titulo": "Analista de CRM Sênior | CRM | Dados e Performance",
+   "empresa": "C6 Bank",
+   "senioridade": "senior",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4765037005",
+   "skills": "BigQuery|Estatística|Looker|Power BI|SQL|Salesforce"
+  },
+  {
+   "titulo": "Analista de Governança de Dados Sênior | Dados",
+   "empresa": "C6 Bank",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4761418005",
+   "skills": "AWS|GCP|SQL"
+  },
+  {
+   "titulo": "Analista de Product Analytics Pleno | Inovação",
+   "empresa": "C6 Bank",
+   "senioridade": "pleno",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4753069005",
+   "skills": "BigQuery|Estatística|Google Analytics|IA generativa / LLM|Looker|Power BI|Python|SQL|Scrum/Ágil|Tableau|Testes A/B"
+  },
+  {
+   "titulo": "Especialista de Dados | Engenharia de Plataforma de Dados",
+   "empresa": "C6 Bank",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4669324005",
+   "skills": "Airflow|CI/CD|Data Warehouse/Lake|Docker/contêineres|ETL/pipelines de dados|GCP|Go|Kubernetes|Python|SQL|Terraform/IaC"
+  },
+  {
+   "titulo": "Especialista em Banco de Dados | DBRE",
+   "empresa": "C6 Bank",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4732379005",
+   "skills": "AWS|GCP|Go|Linux/shell|MongoDB|MySQL|Oracle|PostgreSQL|Python|SQL|SQL Server|Terraform/IaC"
+  },
+  {
+   "titulo": "Pessoa de Engenharia de Plataforma de dados Sênior",
+   "empresa": "C6 Bank",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/c6bank/jobs/4669327005",
+   "skills": "Airflow|CI/CD|Data Warehouse/Lake|GCP|Python"
+  },
+  {
+   "titulo": "Mid Level Data Engineer, Brazil",
+   "empresa": "CI&T",
+   "senioridade": "pleno",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/4c58d1b2-06e9-4adb-8826-c2c0168925d3",
+   "skills": "AWS|Airflow|Azure|BigQuery|Databricks|Docker/contêineres|ETL/pipelines de dados|GCP|Git|Inglês|Java|Kafka|Kubernetes|Machine Learning|Modelagem de dados|Python|Redshift|SQL|Scala|Snowflake|Terraform/IaC|dbt"
+  },
+  {
+   "titulo": "Mid Level Data Engineer, Brazil",
+   "empresa": "CI&T",
+   "senioridade": "pleno",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/87fa0b59-3103-444a-bbd6-2a822d45d724",
+   "skills": "Airflow|Azure|Data Warehouse/Lake|Databricks|ETL/pipelines de dados|Git|Machine Learning|Python|SQL|Spark"
+  },
+  {
+   "titulo": "Senior C#/.NET Developer, Market Data Platform, Brazil",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/940aeac5-d921-419d-ae70-ffd4b6605dbb",
+   "skills": "Azure|C#|Git|JavaScript|SQL"
+  },
+  {
+   "titulo": "Senior Consultant - Estratégia & Soluções em Dados e IA, Brazil",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://jobs.lever.co/ciandt/af70f4ef-7a88-4795-a648-ec07ca5dd02b",
+   "skills": "AWS|Azure|Databricks|GCP|IA generativa / LLM|Inglês|Snowflake"
+  },
+  {
+   "titulo": "Senior Data Architect, Brazil",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/aacda753-d4a6-47fc-82bc-3ee8ab798bd8",
+   "skills": "Azure|BigQuery|CI/CD|Databricks|Git|Inglês"
+  },
+  {
+   "titulo": "Senior Data Architect, Brazil",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/dbab2f60-69b1-475c-9a58-efab39322a0f",
+   "skills": "AWS|Azure|Databricks|ETL/pipelines de dados|JSON|Modelagem de dados|Python|SQL|SQL Server|Scrum/Ágil|Snowflake|Spark"
+  },
+  {
+   "titulo": "Senior Data Developer (Databricks/ Espanhol), Brazil",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/5613b599-71b0-4486-89a3-dd4606280c5a",
+   "skills": "AWS|Airflow|Azure|BigQuery|Data Warehouse/Lake|Databricks|ETL/pipelines de dados|GCP|JavaScript|Python|SQL|Scrum/Ágil|dbt"
+  },
+  {
+   "titulo": "Senior Forward Deployed Engineer (AI & Data), Brazil",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/a9eb53d3-23e1-4a4d-8b54-09eaecb881bb",
+   "skills": "Azure|C#|CI/CD|Databricks|Docker/contêineres|Git|IA generativa / LLM|Inglês|JavaScript|Kubernetes|MongoDB|PostgreSQL|Power BI|Python|Redis|SQL|SQL Server|Spark|Terraform/IaC|TypeScript|dbt"
+  },
+  {
+   "titulo": "[29753] - Senior Data Visualization Engineer",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/b38a79ab-3fa6-4982-bfc3-45a057b86225",
+   "skills": null
+  },
+  {
+   "titulo": "[Job 33149] Senior Business Analyst - Dynamics 365 Customer Insights (com ingles)",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/d9486dad-ad7d-4b9a-a8d1-b87a941dfa78",
+   "skills": "Git|Modelagem de dados|Power BI|Salesforce|Scrum/Ágil|Testes A/B"
+  },
+  {
+   "titulo": "[Job 33154] Developer Full Stack - Dynamics 365 Customer Insights (com inglês)",
+   "empresa": "CI&T",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/60b7d9ea-0484-4d72-bdc7-32c75d6e4a3a",
+   "skills": "APIs REST|Azure|C#|CI/CD|ETL/pipelines de dados|Git|Inglês|JavaScript|Modelagem de dados|Power Automate|Power BI|Scrum/Ágil|Testes A/B"
+  },
+  {
+   "titulo": "[Job 33159] Developer Power BI - Senior (com ingles)",
+   "empresa": "CI&T",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/ciandt/b97f5f56-b623-465c-99ce-873b84d85610",
+   "skills": "DAX|Inglês|M (Power Query)|Modelagem de dados|Power BI|SQL|Scrum/Ágil|Snowflake"
+  },
+  {
+   "titulo": "Data Science Specialist",
+   "empresa": "EBANX",
+   "senioridade": "senior",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/ebanx/jobs/8011812003",
+   "skills": "AWS|Azure|CI/CD|Docker/contêineres|ETL/pipelines de dados|GCP|Git|Machine Learning|Python"
+  },
+  {
+   "titulo": "Finance Data Transformation Analyst (Mid Level)",
+   "empresa": "EBANX",
+   "senioridade": "pleno",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/ebanx/jobs/8219821003",
+   "skills": "Estatística|IA generativa / LLM|Inglês|SQL"
+  },
+  {
+   "titulo": "Machine Learning Engineering Specialist",
+   "empresa": "EBANX",
+   "senioridade": "senior",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/ebanx/jobs/7566662003",
+   "skills": "AWS|Azure|CI/CD|Docker/contêineres|ETL/pipelines de dados|GCP|Git|Kafka|Kubernetes|Machine Learning|Python|Terraform/IaC"
+  },
+  {
+   "titulo": "Mid-Level FP&A Analyst",
+   "empresa": "EBANX",
+   "senioridade": "pleno",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/ebanx/jobs/8213878003",
+   "skills": "Excel/planilhas|Inglês|Python|SQL"
+  },
+  {
+   "titulo": "Senior Analytics & Intelligence Analyst",
+   "empresa": "EBANX",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/ebanx/jobs/8013346003",
+   "skills": "BigQuery|Data Warehouse/Lake|GCP|Git|Modelagem de dados|Python|SQL|dbt"
+  },
+  {
+   "titulo": "FP&A Analyst",
+   "empresa": "Getnet",
+   "senioridade": "nao_informada",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.eu.greenhouse.io/getnet/jobs/4978952101",
+   "skills": "Excel/planilhas|Inglês|Power BI|Python|SQL"
+  },
+  {
+   "titulo": "Senior Data Engineer – Architecture & Integration",
+   "empresa": "Getnet",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.eu.greenhouse.io/getnet/jobs/5087084101",
+   "skills": "APIs REST|Airflow|Azure|CI/CD|Data Warehouse/Lake|Databricks|ETL/pipelines de dados|Excel/planilhas|Git|IA generativa / LLM|JSON|Modelagem de dados|Power BI|Python|SQL|Spark|dbt"
+  },
+  {
+   "titulo": "Specialist Data Engineer | DataOps & Data Platform",
+   "empresa": "Getnet",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.eu.greenhouse.io/getnet/jobs/5085834101",
+   "skills": "Azure|CI/CD|Data Warehouse/Lake|Databricks|Docker/contêineres|ETL/pipelines de dados|Kafka|Kubernetes|MongoDB|Python|SQL|Scala|Spark|Terraform/IaC"
+  },
+  {
+   "titulo": "BUSINESS MANAGER | STRATEGY AND DATA",
+   "empresa": "Inter",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://boards.greenhouse.io/inter/jobs/4761413005?gh_jid=4761413005",
+   "skills": "Excel/planilhas|Inglês|Python|SQL"
+  },
+  {
+   "titulo": "DATA ANALYST II | CRM & GROWTH",
+   "empresa": "Inter",
+   "senioridade": "pleno",
+   "modalidade": "nao_informada",
+   "url": "https://boards.greenhouse.io/inter/jobs/4765055005?gh_jid=4765055005",
+   "skills": "ETL/pipelines de dados|Estatística|IA generativa / LLM|Looker|M (Power Query)|Modelagem de dados|Power BI|Python|SQL|Salesforce|Scrum/Ágil|Tableau|Testes A/B"
+  },
+  {
+   "titulo": "DATA ENGINEER III | CREDIT ANALYTICS CHAPTER",
+   "empresa": "Inter",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://boards.greenhouse.io/inter/jobs/4732174005?gh_jid=4732174005",
+   "skills": "AWS|Airflow|CI/CD|Docker/contêineres|Estatística|Git|IA generativa / LLM|Kafka|Kubernetes|Python|SQL|Spark|Terraform/IaC|dbt"
+  },
+  {
+   "titulo": "Senior Analytics Engineer",
+   "empresa": "Jusbrasil",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/jusbrasil/jobs/5844331004",
+   "skills": "Airflow|BigQuery|CI/CD|Data Warehouse/Lake|GCP|Git|IA generativa / LLM|Modelagem de dados|Python|SQL|Testes A/B"
+  },
+  {
+   "titulo": "Senior Data Engineer",
+   "empresa": "Jusbrasil",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/jusbrasil/jobs/5699678004",
+   "skills": "Airflow|BigQuery|CI/CD|GCP|Java|Kafka|Modelagem de dados|Python|SQL|Scala|Terraform/IaC"
+  },
+  {
+   "titulo": "Staff Machine Learning Engineer",
+   "empresa": "Neon",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://jobs.lever.co/neon/f4385bb6-dcdc-4519-836f-4437b29662f8",
+   "skills": "Airflow|Data Warehouse/Lake|Docker/contêineres|Inglês|Machine Learning|Python|SQL|Snowflake"
+  },
+  {
+   "titulo": "Reporting Analyst, Consumer Services",
+   "empresa": "Power Digital Marketing",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/powerdigitalmarketing/jobs/5220745007",
+   "skills": "Estatística|Excel/planilhas|Google Analytics|Looker|Power BI|Tableau"
+  },
+  {
+   "titulo": "Reporting Analyst, Consumer Services",
+   "empresa": "Power Digital Marketing",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/powerdigitalmarketing/jobs/5220746007",
+   "skills": "Estatística|Excel/planilhas|Google Analytics|Looker|Power BI|Tableau"
+  },
+  {
+   "titulo": "Reporting Analyst, Consumer Services",
+   "empresa": "Power Digital Marketing",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/powerdigitalmarketing/jobs/5220748007",
+   "skills": "Estatística|Excel/planilhas|Google Analytics|Looker|Power BI|Tableau"
+  },
+  {
+   "titulo": "Reporting Analyst, Consumer Services",
+   "empresa": "Power Digital Marketing",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/powerdigitalmarketing/jobs/5274643007",
+   "skills": "Estatística|Excel/planilhas|Google Analytics|Looker|Power BI|Tableau"
+  },
+  {
+   "titulo": "Senior Data Operations Analyst, Healthcare",
+   "empresa": "Power Digital Marketing",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/powerdigitalmarketing/jobs/5330562007",
+   "skills": "BigQuery|Data Warehouse/Lake|ETL/pipelines de dados|Looker|Modelagem de dados|Python|SQL|dbt"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Collections Segmentation & Analytics Lead",
+   "empresa": "QuintoAndar",
+   "senioridade": "lideranca",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4412393009",
+   "skills": "Estatística|Excel/planilhas|Python|R|SQL|Testes A/B"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Especialista de Auditoria Interna com foco em Data Analytics",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4486042009",
+   "skills": "Inglês|Python|SQL"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Especialista de FP&A - Reporting & Alocações",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4530423009",
+   "skills": "Excel/planilhas|Inglês|SAP"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Especialista de FP&A — Projetos & Business Cases",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4531712009",
+   "skills": "Excel/planilhas|Inglês"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | FP&A Specialist — Strategic Modeling & Long-Term Planning",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4337564009",
+   "skills": "Excel/planilhas|Git|Inglês|SAP|SQL"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Staff Data Engineer",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4023115009",
+   "skills": "AWS|Airflow|CI/CD|Data Warehouse/Lake|Databricks|Docker/contêineres|ETL/pipelines de dados|Kubernetes|Modelagem de dados|Python|SQL|Snowflake|Spark|Terraform/IaC"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Staff Data Engineer (Women Applicants Only)",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4023118009",
+   "skills": "AWS|Airflow|CI/CD|Data Warehouse/Lake|Databricks|Docker/contêineres|ETL/pipelines de dados|Kubernetes|Modelagem de dados|Python|SQL|Snowflake|Spark|Terraform/IaC"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Staff Data Scientist",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4023516009",
+   "skills": "IA generativa / LLM|Machine Learning|Python"
+  },
+  {
+   "titulo": "Grupo QuintoAndar | Staff Data Scientist (Women Applicants Only)",
+   "empresa": "QuintoAndar",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4023517009",
+   "skills": "IA generativa / LLM|Machine Learning|Python"
+  },
+  {
+   "titulo": "Grupo QuintoAndar| Gerente de Dados & Analytics",
+   "empresa": "QuintoAndar",
+   "senioridade": "lideranca",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/quintoandar/jobs/4375416009",
+   "skills": "Inglês|Power BI|SQL|Tableau"
+  },
+  {
+   "titulo": "Especialista de FP&A",
+   "empresa": "Stone",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/stone/jobs/7831995003",
+   "skills": "Estatística|Excel/planilhas|Python|SQL"
+  },
+  {
+   "titulo": "Staff Data Scientist - Prevenção a Fraude (Remoto)",
+   "empresa": "Stone",
+   "senioridade": "senior",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/stone/jobs/8217376003",
+   "skills": "Databricks|Estatística|Inglês|Looker|Machine Learning|Power BI|Python|SQL|Spark|Tableau"
+  },
+  {
+   "titulo": "[GenAI] Sênior Analytics Engineer - híbrido Florianópolis",
+   "empresa": "Stone",
+   "senioridade": "senior",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/stone/jobs/8041727003",
+   "skills": "AWS|BigQuery|Data Warehouse/Lake|Databricks|ETL/pipelines de dados|IA generativa / LLM|Looker|Modelagem de dados|Power BI|Python|R|SQL|Scala|Tableau"
+  },
+  {
+   "titulo": "Research Engineer, Frontier Data",
+   "empresa": "Turing",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/5819904004",
+   "skills": "Estatística|Go|Java|JavaScript|Python|SQL"
+  },
+  {
+   "titulo": "Analytics Engineer - Campaign Intelligence [Ads]",
+   "empresa": "VTEX",
+   "senioridade": "nao_informada",
+   "modalidade": "remoto",
+   "url": "https://job-boards.greenhouse.io/vtex/jobs/6218060004",
+   "skills": "AWS|Airflow|Data Warehouse/Lake|Git|IA generativa / LLM|Looker|Modelagem de dados|Python|Redshift|SQL|Spark|dbt"
+  },
+  {
+   "titulo": "Accounting and Reporting Manager",
+   "empresa": "Wildlife Studios",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/wildlifestudios/jobs/8908816002",
+   "skills": "Inglês"
+  },
+  {
+   "titulo": "Associate Data Engineer",
+   "empresa": "Wildlife Studios",
+   "senioridade": "nao_informada",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/wildlifestudios/jobs/8912839002",
+   "skills": "Databricks|ETL/pipelines de dados|Git|Inglês|Python|SQL|Spark"
+  },
+  {
+   "titulo": "Senior Data Scientist",
+   "empresa": "Wildlife Studios",
+   "senioridade": "senior",
+   "modalidade": "nao_informada",
+   "url": "https://job-boards.greenhouse.io/wildlifestudios/jobs/8872414002",
+   "skills": "Airflow|Estatística|Machine Learning|Python|SQL|Spark|Testes A/B"
+  },
+  {
+   "titulo": "Analista de Dados Sênior | Vaga exclusiva para Pessoa com Deficiência",
+   "empresa": "XP Inc.",
+   "senioridade": "senior",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/xpinc/jobs/8936417002",
+   "skills": "Excel/planilhas|Modelagem de dados|Power BI|Python|SQL"
+  },
+  {
+   "titulo": "Cientista de Dados",
+   "empresa": "XP Inc.",
+   "senioridade": "nao_informada",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/xpinc/jobs/7927229002",
+   "skills": "Databricks|Estatística|Machine Learning|Python"
+  },
+  {
+   "titulo": "Engenheiro de Dados | XP Asset",
+   "empresa": "XP Inc.",
+   "senioridade": "nao_informada",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/xpinc/jobs/8859346002",
+   "skills": "AWS|Airflow|Azure|Data Warehouse/Lake|Databricks|ETL/pipelines de dados|Python|SQL|Spark"
+  },
+  {
+   "titulo": "Engenheiro(a) de Dados",
+   "empresa": "XP Inc.",
+   "senioridade": "nao_informada",
+   "modalidade": "hibrido",
+   "url": "https://job-boards.greenhouse.io/xpinc/jobs/7023670002",
+   "skills": "Data Warehouse/Lake|Databricks|ETL/pipelines de dados|Kafka|Modelagem de dados|Python|SQL|Spark"
+  },
+  {
+   "titulo": "Estágio em Dados e Soluções em Auditoria Interna",
+   "empresa": "XP Inc.",
+   "senioridade": "estagio",
+   "modalidade": "presencial",
+   "url": "https://job-boards.greenhouse.io/xpinc/jobs/8934810002",
+   "skills": "Estatística|Power BI|Python|SQL"
   }
  ],
  "recortes_entrada": [

@@ -168,7 +168,7 @@
     <p class="explica">Compara as {{vagas_acessiveis}} vagas de dados de estágio, júnior ou sem nível no título com as {{vagas_pleno}} de pleno para cima. Só entram skills citadas em pelo menos 10 vagas de dados. No topo, as mais típicas desse grupo ampliado.</p>
     <ul class="legenda" aria-hidden="true"><li><i style="background: var(--serie-1)"></i>Estágio, júnior ou sem nível</li><li><i style="background: var(--serie-2)"></i>Pleno, sênior ou liderança</li></ul>
     <div class="grafico" style="height: {{altura_nivel}}px"><canvas id="graf-nivel" role="img" aria-label="Barras agrupadas: percentual de cada skill nas vagas de entrada e nas de pleno para cima. Os valores estão na tabela abaixo."></canvas></div>
-    <p class="explica" style="margin-top: 14px">As amostras são pequenas. A coluna "margem" da tabela é a margem de erro aproximada da diferença (95%). Diferença menor que a margem pode ser só acaso.</p>
+    <p class="explica" style="margin-top: 14px">As amostras são pequenas. A tabela mostra a margem de erro aproximada (95%) e o valor-q, que vem do teste exato de Fisher corrigido pelo número de skills comparadas (Benjamini-Hochberg). Só vale como diferença um valor-q abaixo de 0,05.</p>
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_nivel}}</div></details>
   </section>
 
@@ -367,7 +367,7 @@
       },
       afterBody: function (itens) {
         var l = nv[itens[0].dataIndex];
-        return "Diferença: " + dec.format(l.diferenca_pp) + " p.p. (margem ±" + dec.format(l.margem_95_pp) + ")";
+        return "Diferença: " + dec.format(l.diferenca_pp) + " p.p. (margem ±" + dec.format(l.margem_95_pp) + ", valor-q " + l.valor_q.toLocaleString("pt-BR") + ")";
       }
     };
     barras("graf-nivel", nv.map(function (l) { return l.skill; }), [

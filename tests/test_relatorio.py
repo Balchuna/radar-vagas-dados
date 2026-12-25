@@ -1,4 +1,4 @@
-"""Relatório: margem de erro, formatação pt-BR e arquivos gerados (determinísticos e escapados)."""
+"""Relatório: margem de erro, valor-q, formatação pt-BR e arquivos gerados (determinísticos e escapados)."""
 import json
 import re
 
@@ -25,13 +25,60 @@ def test_formatacao_pt_br():
     assert relatorio.plural(1, "diz", "dizem") == "diz" and relatorio.plural(0, "diz", "dizem") == "dizem"
 
 
-def test_diferenca_clara_so_quando_passa_da_margem(banco_conhecido):
+def test_fisher_bate_com_valores_calculados_a_mao():
+    # 2 de 4 contra 8 de 8: C(4,2)*C(8,8) / C(12,10) = 6/66, e nenhuma outra tabela é tão rara
+    assert relatorio.fisher(2, 4, 8, 8) == pytest.approx(6 / 66)
+    # chá da Fisher: 3 de 4 contra 1 de 4
+    assert relatorio.fisher(3, 4, 1, 4) == pytest.approx(34 / 70)
+    assert relatorio.fisher(0, 0, 1, 4) is None
+
+
+def test_fisher_nao_se_engana_com_grupo_zerado():
+    # 0 de 25 contra 12 de 55 (BigQuery em 21/12/2026): a margem de Wald dava 10,9 p.p. para
+    # uma diferença de 21,8; o valor-p exato é 0,014 e não resiste a 24 comparações.
+    assert relatorio.margem_95(0, 25, 12 / 55, 55) == 10.9
+    p = relatorio.fisher(0, 25, 12, 55)
+    assert p == pytest.approx(0.0144, abs=1e-4)
+    assert relatorio.benjamini_hochberg([p] + [0.5] * 23)[0] > relatorio.NIVEL_Q
+
+
+def test_benjamini_hochberg():
+    # exemplo com m=4: q = p*m/posição, nunca decrescente na ordem dos p
+    assert relatorio.benjamini_hochberg([0.01, 0.04, 0.03, 0.5]) == pytest.approx([0.04, 0.16 / 3, 0.16 / 3, 0.5])
+    assert relatorio.benjamini_hochberg([]) == []
+
+
+def test_diferenca_clara_depende_do_valor_q(banco_conhecido):
     conn = analises.abrir_somente_leitura(banco_conhecido)
     d = relatorio.calcular(conn)
     conn.close()
     por_skill = {l["skill"]: l for l in d["skills_por_nivel_dados"]}
-    assert (por_skill["Python"]["margem_95_pp"], por_skill["Python"]["diferenca_clara"]) == (49.0, True)   # |−50| > 49
-    assert (por_skill["SQL"]["margem_95_pp"], por_skill["SQL"]["diferenca_clara"]) == (42.4, False)       # |−25| < 42,4
+    # Python: |−50| passa da margem de 49, mas p = 0,091 com 12 vagas não é evidência
+    assert (por_skill["Python"]["margem_95_pp"], por_skill["Python"]["valor_q"]) == (49.0, 0.182)
+    assert (por_skill["SQL"]["margem_95_pp"], por_skill["SQL"]["valor_q"]) == (42.4, 0.333)
+    assert not any(l["diferenca_clara"] for l in por_skill.values())
+
+
+def test_frase_de_achado_so_com_diferenca_clara(banco_conhecido):
+    conn = analises.abrir_somente_leitura(banco_conhecido)
+    d = relatorio.calcular(conn)
+    conn.close()
+    frases = " ".join(relatorio._frases(d))
+    assert "Nenhuma das 2 skills comparadas" in frases and "Python (−50,0 p.p.)" not in frases
+    d["skills_por_nivel_dados"][0]["diferenca_clara"] = True
+    skill = d["skills_por_nivel_dados"][0]["skill"]
+    assert f"resistem à correção para 2 comparações: {skill}" in " ".join(relatorio._frases(d))
+
+
+def test_avisa_quando_uma_empresa_domina_o_grupo_de_entrada(banco_conhecido):
+    conn = analises.abrir_somente_leitura(banco_conhecido)
+    d = relatorio.calcular(conn)
+    conn.close()
+    assert d["concentracao_entrada"] == [{"empresa": "Alfa", "vagas": 4, "total": 4, "pct": 100.0}]
+    assert "<strong>Alfa</strong> publica 4 das 4 vagas" in " ".join(relatorio._frases(d))
+    d["concentracao_entrada"][0]["pct"] = 12.0
+    assert "Alfa" not in " ".join(relatorio._frases(d))
+
 
 
 @pytest.fixture
@@ -46,8 +93,8 @@ def test_gera_pagina_com_a_data_da_coleta(gerado):
     assert "{{" not in pagina and "}}" not in pagina
     assert "10/11/2026" in pagina           # data da última coleta
     assert ">12<" in pagina                 # vagas de dados no bloco do topo
-    assert "Python (−50,0 p.p.)" in pagina   # diferença maior que a margem vira frase
-    assert "SQL (−25,0 p.p.)" not in pagina  # menor que a margem: não vira
+    assert "Nenhuma das 2 skills comparadas" in pagina  # nada resiste à correção
+    assert "Python (−50,0 p.p.)" not in pagina          # maior que a margem não basta
     assert "das 12 vagas de dados dizem estágio ou júnior" in pagina  # 3 dizem
     assert "1 não diz o nível" in pagina
 

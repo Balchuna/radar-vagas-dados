@@ -1,6 +1,6 @@
 # Decisões
 
-Todas tomadas em 12/11/2026, na ordem em que apareceram.
+As 21 primeiras são de 12/11/2026, na ordem em que apareceram. A 22 é de 25/12/2026 e corrige a 17.
 
 ## Fontes e coleta
 
@@ -47,7 +47,7 @@ Todas tomadas em 12/11/2026, na ordem em que apareceram.
 
 16. **Pergunta ampliada, com o recorte "entrada ou sem nível".** Na primeira coleta, só 2 das 97 vagas de dados diziam estágio ou júnior no título; na coleta final de 12/11/2026, só 1 das 95 (`python scripts/relatorio.py`). Uma análise só de vagas júnior não teria amostra. Por isso, decidi analisar as vagas de dados de todos os níveis e comparar o grupo "estágio, júnior ou sem nível no título" com "pleno para cima". A limitação está declarada: "sem nível" não garante que a vaga aceite iniciantes.
 
-17. **Margem de erro de 95% nas comparações entre níveis.** A diferença entre duas proporções tem margem aproximada de `1,96 × raiz(p1(1−p1)/n1 + p2(1−p2)/n2)`. Com grupos de 34 e 61 vagas, a margem passa de 15 pontos percentuais na maioria das skills. Só a diferença maior que a margem vira frase na página. Não é um teste formal: serve para não vender ruído como achado.
+17. **Margem de erro de 95% nas comparações entre níveis.** A diferença entre duas proporções tem margem aproximada de `1,96 × raiz(p1(1−p1)/n1 + p2(1−p2)/n2)`. Com grupos de 34 e 61 vagas, a margem passa de 15 pontos percentuais na maioria das skills. Só a diferença maior que a margem virava frase na página. **Substituída pela decisão 22.**
 
 18. **Comparação por nível só para skills com 10 vagas de dados ou mais.** Abaixo disso, a porcentagem de cada grupo muda muito com uma vaga a mais ou a menos.
 
@@ -70,3 +70,13 @@ Todas tomadas em 12/11/2026, na ordem em que apareceram.
 25. **O banco viaja como artefato, não como commit.** O banco tem os títulos e links de todas as vagas, e o repositório precisa só dos agregados. A cada execução, o workflow baixa o banco da última execução bem-sucedida, coleta, gera a página, sobe o banco de novo (guardado por 90 dias) e commita só `docs/index.html` e `docs/dados/agregados.json`. Se o artefato sumir (mais de 90 dias sem coleta), a série recomeça do zero.
 
 26. **Coleta sem nenhuma empresa respondendo falha de propósito.** `scripts/coletar.py` sai com erro, o workflow para e não publica uma página sem coleta nova.
+
+## Correção de 25/12/2026
+
+22. **Diferença entre níveis só vira achado com valor-q abaixo de 0,05.** A decisão 17 tinha dois erros:
+    - **Comparações múltiplas.** Com cerca de 25 skills testadas a 95%, espera-se mais de uma "diferença clara" por acaso em toda coleta. O sinal estava na própria série: a lista de achados mudava de semana para semana (Kafka em novembro, Excel no começo de dezembro, Estatística em 21/12).
+    - **Grupo zerado.** Com 0 de 25 vagas, a fórmula da margem (Wald) supõe variância zero nesse grupo e encolhe. BigQuery aparecia com diferença de 21,8 p.p. e margem de 10,9.
+
+    Agora cada skill passa pelo teste exato de Fisher, e os valores-p são corrigidos por Benjamini-Hochberg. Reprocessei as coletas publicadas de 14/11 a 21/12/2026: nenhuma skill passou em nenhuma semana, e o menor valor-q foi 0,082. A página diz isso em vez de listar diferenças. A margem continua na tabela, como medida de imprecisão.
+
+    A página também avisa quando uma empresa responde por 30% ou mais do grupo de entrada. O teste supõe vagas independentes, e vagas da mesma empresa costumam repetir o mesmo texto.

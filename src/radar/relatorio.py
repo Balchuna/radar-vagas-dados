@@ -25,6 +25,8 @@ NOMES_NIVEL = {
 NOMES_MODALIDADE = {"remoto": "remoto", "hibrido": "híbrido", "presencial": "presencial",
                     "nao_informada": "não informada"}
 NOMES_RECORTE = {"dados": "Dados", "dados_e_ti": "Dados e TI", "todas": "Todas as vagas"}
+# Uma diferença só vira frase quando o valor-q fica abaixo disto.
+NIVEL_Q = 0.05
 NOMES_AREA = {"dados": "dados", "ti": "TI", "outras": "outras"}
 
 
@@ -33,23 +35,56 @@ NOMES_AREA = {"dados": "dados", "ti": "TI", "outras": "outras"}
 def margem_95(p1: float, n1: int, p2: float, n2: int) -> float | None:
     """Margem de erro aproximada (95%) da diferença entre duas proporções, em pontos percentuais.
 
-    p1 e p2 em 0..1. Aproximação normal (Wald): serve para dizer se uma diferença é
-    grande o bastante para não ser só acaso, não para um teste formal.
+    p1 e p2 em 0..1. Aproximação normal (Wald): mostra o quanto a diferença é
+    imprecisa. Quem decide se uma diferença vira frase é o valor-q (ver calcular).
     """
     if not n1 or not n2:
         return None
     return round(100 * 1.96 * math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2), 1)
 
 
+def fisher(a: int, n1: int, b: int, n2: int) -> float | None:
+    """Valor-p bilateral do teste exato de Fisher para a de n1 contra b de n2.
+
+    Exato de propósito: com 0 vagas num dos grupos, a margem de Wald encolhe e faz
+    a diferença parecer mais segura do que é.
+    """
+    if not n1 or not n2:
+        return None
+    k = a + b
+    formas = [math.comb(n1, x) * math.comb(n2, k - x) for x in range(max(0, k - n2), min(k, n1) + 1)]
+    observada = math.comb(n1, a) * math.comb(n2, b)
+    return sum(f for f in formas if f <= observada) / math.comb(n1 + n2, k)
+
+
+def benjamini_hochberg(valores_p: list[float]) -> list[float]:
+    """Valores-q na mesma ordem da entrada: corrige o valor-p pelo número de skills testadas."""
+    m = len(valores_p)
+    ordem = sorted(range(m), key=lambda i: valores_p[i])
+    q = [0.0] * m
+    menor = 1.0
+    for posicao in range(m, 0, -1):
+        i = ordem[posicao - 1]
+        menor = min(menor, valores_p[i] * m / posicao)
+        q[i] = menor
+    return q
+
+
 def calcular(conn) -> dict:
-    """Roda as análises e acrescenta a margem de erro na comparação por nível."""
+    """Roda as análises e acrescenta margem de erro e valor-q na comparação por nível."""
     dados = analises.executar(conn)
-    for linha in dados["skills_por_nivel_dados"]:
+    linhas = dados["skills_por_nivel_dados"]
+    valores_p = []
+    for linha in linhas:
         p1 = (linha["pct_acessiveis"] or 0) / 100
         p2 = (linha["pct_pleno_ou_acima"] or 0) / 100
-        m = margem_95(p1, linha["total_acessiveis"], p2, linha["total_pleno_ou_acima"])
-        linha["margem_95_pp"] = m
-        linha["diferenca_clara"] = m is not None and abs(linha["diferenca_pp"]) > m
+        linha["margem_95_pp"] = margem_95(p1, linha["total_acessiveis"], p2, linha["total_pleno_ou_acima"])
+        p = fisher(linha["vagas_acessiveis"], linha["total_acessiveis"],
+                   linha["vagas_pleno_ou_acima"], linha["total_pleno_ou_acima"])
+        valores_p.append(1.0 if p is None else p)
+    for linha, q in zip(linhas, benjamini_hochberg(valores_p)):
+        linha["valor_q"] = round(q, 3)
+        linha["diferenca_clara"] = q < NIVEL_Q
     return dados
 
 
@@ -138,9 +173,18 @@ def _frases(d: dict) -> list[str]:
     if nenhuma:
         frases.append(f"<strong>{pct(nenhuma[0]['pct'])}</strong> das vagas de dados não citam Power BI, Looker nem Tableau.")
     claras = [l for l in d["skills_por_nivel_dados"] if l["diferenca_clara"]]
+    testadas = len(d["skills_por_nivel_dados"])
     if claras:
         lista = ", ".join(f"{_e(l['skill'])} ({sinal(l['diferenca_pp'])} p.p.)" for l in claras)
-        frases.append(f"Diferenças entre o grupo ampliado (entrada ou sem nível) e vagas de pleno para cima maiores que a margem de erro: {lista}.")
+        frases.append(f"Diferenças entre o grupo ampliado (entrada ou sem nível) e vagas de pleno para cima "
+                      f"que resistem à correção para {testadas} comparações: {lista}.")
+    elif testadas:
+        frases.append(f"Nenhuma das {testadas} skills comparadas separa o grupo ampliado (entrada ou sem nível) das vagas "
+                      "de pleno para cima com segurança estatística. As diferenças da tabela podem ser acaso.")
+    for c in d["concentracao_entrada"]:
+        if c["pct"] >= 30:
+            frases.append(f"<strong>{_e(c['empresa'])}</strong> publica {inteiro(c['vagas'])} das {inteiro(c['total'])} vagas do grupo "
+                          f"ampliado ({pct(c['pct'])}). O perfil desse grupo reflete em boa parte uma empresa só.")
     return frases
 
 
@@ -193,7 +237,8 @@ def montar_html(d: dict) -> str:
             ("Pleno ou acima", lambda l: f"{pct(l['pct_pleno_ou_acima'])} ({l['vagas_pleno_ou_acima']}/{l['total_pleno_ou_acima']})", True),
             ("Diferença (p.p.)", lambda l: decimal(l["diferenca_pp"]), True),
             ("Margem (±p.p.)", lambda l: decimal(l["margem_95_pp"]), True),
-            ("Maior que a margem?", lambda l: "sim" if l["diferenca_clara"] else "não", False)]),
+            ("Valor-q", lambda l: f"{l['valor_q']:.3f}".replace(".", ","), True),
+            ("Resiste à correção?", lambda l: "sim" if l["diferenca_clara"] else "não", False)]),
         "tabela_bi": tabela(d["ferramentas_bi"], [
             ("Ferramenta", lambda l: _e(l["skill"]), False), ("Vagas", lambda l: inteiro(l["vagas"]), True),
             ("% das vagas de dados", skill_pct(), True), ("Vagas de entrada", lambda l: inteiro(l["vagas_acessiveis"]), True)]),

@@ -44,9 +44,11 @@ Quase nenhuma vaga dessas empresas diz "júnior" no título. Por isso o projeto 
 
 "Sem nível no título" não quer dizer "aceita júnior". Muitas dessas vagas pedem anos de experiência na descrição. É uma aproximação, e o README diz isso.
 
-## A margem de erro
+## Quando uma diferença é de verdade
 
-Com 34 vagas num grupo e 61 no outro, uma diferença de 15 pontos percentuais pode ser acaso. Para cada skill, o relatório calcula a margem de erro aproximada (95%) da diferença entre os dois grupos. Só a diferença maior que a margem vira frase na página. As outras ficam na tabela, marcadas como "não".
+Com 34 vagas num grupo e 61 no outro, uma diferença de 15 pontos percentuais pode ser acaso. E, comparando 25 skills de uma vez, alguma vai parecer diferente só por sorte.
+
+Para cada skill, o relatório calcula a chance de ver uma diferença daquele tamanho sem haver diferença nenhuma (teste exato de Fisher) e corrige essa chance pelo número de skills comparadas (Benjamini-Hochberg). O resultado é o valor-q. Só abaixo de 0,05 a diferença vira frase na página. A margem de erro continua na tabela, para mostrar o tamanho da incerteza.
 
 ## A página
 

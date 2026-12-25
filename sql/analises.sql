@@ -279,6 +279,18 @@ HAVING SUM(area = 'dados') > 0
 ORDER BY vagas_dados DESC, empresa
 LIMIT 15;
 
+-- nome: concentracao_entrada
+-- Empresa com mais vagas no grupo "estágio, júnior ou sem nível" e o peso dela no grupo.
+SELECT empresa,
+       COUNT(*)                                     AS vagas,
+       SUM(COUNT(*)) OVER ()                        AS total,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM v_dados
+WHERE grupo_nivel = 'acessivel'
+GROUP BY empresa
+ORDER BY vagas DESC, empresa
+LIMIT 1;
+
 -- nome: vagas_entrada
 -- Vagas de dados e TI que dizem estágio ou júnior no título (lista completa).
 SELECT area, senioridade, empresa, titulo, modalidade, publicada_em, url

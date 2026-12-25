@@ -313,7 +313,7 @@ function tudo() {
   $('#cabem').textContent = n; $('#cabem-t').textContent = `de ${vagas.length} vagas passam do corte`;
   $('#media').textContent = num(vagas.length ? 100 * vagas.reduce((s, v) => s + cobre(v), 0) / vagas.length : 0) + '%';
   $('#corte-t').textContent = `Corte: você sabe pelo menos ${$('#corte').value}% do que a vaga cita`;
-  const base = ordem.filter(s => citadas[s] > 2 || sei.has(s)), lista = abertas ? ordem : base.filter((s, i) => i < 24 || sei.has(s));
+  const base = ordem.filter(s => citadas[s] > 2 || sei.has(s)), lista = abertas ? ordem : base.filter((s, i) => i < (innerWidth < 640 ? 14 : 24) || sei.has(s));
   botoes('#skills-suas', [...lista.map(s => [`${seguro(s)}<small>${citadas[s]}</small>`, sei.has(s), () => alterna(s)]), [abertas ? 'Mostrar menos' : `Ver as ${ordem.length}`, null, () => { abertas = !abertas; tudo(); }]]);
   botoes('#filtros', [['Só entrada ou sem nível', filtro.nivel, () => { filtro.nivel = !filtro.nivel; tudo(); }, 'bt'], ['Só remotas', filtro.remoto, () => { filtro.remoto = !filtro.remoto; tudo(); }, 'bt'], ['Limpar skills', null, () => { sei.clear(); alterna(ordem[0]); alterna(ordem[0]); }, 'bt']]);
   $('#lista').innerHTML = vagas.slice(0, 7).map(v => `<li><b>${num(100 * cobre(v))}%</b><div><a href="${seguro(v.url)}" rel="noopener">${seguro(v.titulo)}</a><p>${seguro(v.empresa)} · ${NIVEL[v.senioridade] || seguro(v.senioridade)} · ${MODO[v.modalidade]}</p><p>${falta(v)}</p></div></li>`).join('') || '<li>Nenhuma vaga neste filtro.</li>';

@@ -302,6 +302,8 @@ def montar_html(d: dict) -> str:
         "altura_bi": str(_altura(len(d["ferramentas_bi"]), por_linha=30)),
         "altura_empresas": str(_altura(len(d["empresas_dados"]))),
         "evolucao_aviso": evolucao_aviso,
+        "css_base": Path(__file__).with_name("pagina.css").read_text(encoding="utf-8"),
+        "js_base": Path(__file__).with_name("pagina.js").read_text(encoding="utf-8"),
         # "</" vira "<\/" para o JSON não fechar a tag <script> antes da hora
         "dados_json": json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         **tabelas,

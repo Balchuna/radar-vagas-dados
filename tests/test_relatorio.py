@@ -90,7 +90,7 @@ def gerado(banco_conhecido, tmp_path):
 
 def test_gera_pagina_com_a_data_da_coleta(gerado):
     pagina = (gerado / "index.html").read_text(encoding="utf-8")
-    assert "{{" not in pagina and "}}" not in pagina
+    assert not re.search(r"\{\{\w+\}\}", pagina)  # nenhum marcador sobrou
     assert "10/11/2026" in pagina           # data da última coleta
     assert ">12<" in pagina                 # vagas de dados no bloco do topo
     assert "Nenhuma das 2 skills comparadas" in pagina  # nada resiste à correção
@@ -106,6 +106,15 @@ def test_json_embutido_e_igual_ao_arquivo_de_agregados(gerado):
     arquivo = json.loads((gerado / "dados" / "agregados.json").read_text(encoding="utf-8"))
     assert embutido == arquivo
     assert arquivo["panorama"][0]["vagas_dados"] == 12
+
+
+def test_lista_de_vagas_bate_com_o_panorama(gerado):
+    d = json.loads((gerado / "dados" / "agregados.json").read_text(encoding="utf-8"))
+    vagas = d["vagas_dados"]
+    assert len(vagas) == d["panorama"][0]["vagas_dados"]
+    skills = {v["titulo"]: v["skills"] for v in vagas}
+    assert skills["Vaga A1"] == "Power BI|Python|SQL" and skills["Vaga A4"] is None
+    assert "Vaga D0" not in skills  # encerrada
 
 
 def test_texto_das_vagas_e_escapado(gerado):

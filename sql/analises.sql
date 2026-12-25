@@ -317,6 +317,15 @@ SELECT 'vagas de dados sem modalidade', COUNT(*),
        ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM v_dados), 1)
 FROM v_dados WHERE modalidade = 'nao_informada';
 
+-- nome: vagas_dados
+-- Uma linha por vaga de dados aberta, com as skills citadas separadas por "|".
+-- Alimenta a parte interativa da página: quais vagas cabem no que a pessoa sabe.
+SELECT d.titulo, d.empresa, d.senioridade, d.modalidade, d.url,
+       (SELECT GROUP_CONCAT(skill, '|') FROM
+          (SELECT s.skill FROM v_dados_skill s WHERE s.vaga_id = d.id ORDER BY s.skill)) AS skills
+FROM v_dados d
+ORDER BY d.empresa, d.titulo, d.url;
+
 -- nome: recortes_entrada
 -- Mesma janela e denominadores independentes, inclusive vagas sem skill.
 SELECT s.skill,

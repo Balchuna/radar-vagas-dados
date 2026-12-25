@@ -4,7 +4,7 @@
 
 **Which skills do data jobs in Brazil and Latin America ask for, and does anything really change at entry level?**
 
-A weekly pipeline reads the public job boards of 31 companies, stores the postings in SQLite and publishes the answer as a static page. No manual step between the API and the chart.
+A weekly pipeline reads the public job boards of 31 companies, stores the postings in SQLite and publishes the answer as a static page. No manual step between the API and the chart. Tick the skills you have, and the page shows which open postings you already cover and which skill to learn next.
 
 [**Open the live dashboard**](https://balchuna.github.io/radar-vagas-dados/) (in Portuguese) · [All the SQL](sql/analises.sql) · [Decision log](docs/DECISOES.md) (in Portuguese)
 
@@ -47,7 +47,7 @@ flowchart LR
 - **Idempotent.** Two real collections in a row leave the database byte-for-byte equivalent. `scripts/conferir_idempotencia.py` proves it.
 - **Polite.** Terms of use and `robots.txt` were read for each source ([notes](docs/FONTES.md)). Job descriptions are parsed in memory and never stored, only a hash.
 - **Failure is recorded, not hidden.** If a company's board stops answering, its postings are kept and the page shows the coverage of that week.
-- **107 tests** run on Linux and Windows without touching the network.
+- **108 tests** run on Linux and Windows without touching the network.
 
 ## Run it
 

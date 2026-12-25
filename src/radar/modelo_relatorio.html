@@ -6,146 +6,74 @@
 <title>Radar de Vagas de Dados</title>
 <meta name="description" content="Skills, modalidade e nível das vagas de dados e TI no Brasil, coletadas semanalmente de APIs públicas de recrutamento. Coleta de {{data_coleta}}.">
 <style>
-  :root {
-    color-scheme: light;
-    --pagina: #f9f9f7;
-    --superficie: #fcfcfb;
-    --texto: #0b0b0b;
-    --texto-2: #52514e;
-    --texto-3: #6b6a66;
-    --grade: #e1e0d9;
-    --eixo: #c3c2b7;
-    --borda: rgba(11, 11, 11, 0.10);
-    --serie-1: #2a78d6;
-    --serie-2: #eb6834;
-    --serie-3: #1baf7a;
-    --neutro: #b5b3ab;
-    --link: #1c5cab;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --pagina: #0d0d0d;
-      --superficie: #1a1a19;
-      --texto: #f0efec;
-      --texto-2: #c3c2b7;
-      --texto-3: #a3a29b;
-      --grade: #2c2c2a;
-      --eixo: #383835;
-      --borda: rgba(255, 255, 255, 0.10);
-      --serie-1: #3987e5;
-      --serie-2: #d95926;
-      --serie-3: #199e70;
-      --neutro: #5c5b57;
-      --link: #86b6ef;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --pagina: #0d0d0d;
-    --superficie: #1a1a19;
-    --texto: #f0efec;
-    --texto-2: #c3c2b7;
-    --texto-3: #a3a29b;
-    --grade: #2c2c2a;
-    --eixo: #383835;
-    --borda: rgba(255, 255, 255, 0.10);
-    --serie-1: #3987e5;
-    --serie-2: #d95926;
-    --serie-3: #199e70;
-    --neutro: #5c5b57;
-    --link: #86b6ef;
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--pagina);
-    color: var(--texto);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  a { color: var(--link); }
-  .pagina { max-width: 960px; margin: 0 auto; padding: 40px 16px 64px; }
-
-  header { margin-bottom: 32px; }
-  .sobretitulo { margin: 0 0 8px; color: var(--texto-2); font-size: 14px; letter-spacing: .02em; }
-  h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; font-weight: 650; letter-spacing: -.01em; }
-  .abertura { margin: 0; max-width: 68ch; color: var(--texto-2); font-size: 17px; }
-  .abertura strong { color: var(--texto); font-weight: 600; }
-
-  /* 4 blocos: uma linha de 4 ou duas de 2, nunca 3 + 1 sobrando */
-  .blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
-  @media (min-width: 900px) { .blocos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .bloco { background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px; padding: 16px; }
-  .bloco .rotulo { margin: 0 0 4px; color: var(--texto-2); font-size: 14px; }
-  .bloco .valor { margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600; }
-  .bloco .nota { margin: 6px 0 0; color: var(--texto-3); font-size: 13px; }
-
-  .frases { margin: 0 0 40px; padding-left: 20px; color: var(--texto-2); max-width: 72ch; }
-  .frases li { margin: 4px 0; }
-  .frases strong { color: var(--texto); font-weight: 600; }
-
-  section.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px; padding: 24px 20px 20px; margin: 0 0 20px; }
-  h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; font-weight: 600; }
-  .explica { margin: 0 0 16px; color: var(--texto-2); font-size: 15px; max-width: 70ch; }
-  .legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; padding: 0; list-style: none; color: var(--texto-2); font-size: 14px; }
-  .legenda li { display: flex; align-items: center; gap: 8px; }
-  .legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-  .grafico { position: relative; width: 100%; }
-  .sem-grafico .grafico, .sem-grafico .legenda { display: none; }
-
-  details { margin-top: 14px; }
-  summary { cursor: pointer; color: var(--texto-2); font-size: 14px; }
-  .rolagem { overflow-x: auto; margin-top: 10px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--grade); vertical-align: top; }
-  th { color: var(--texto-2); font-weight: 600; white-space: nowrap; }
-  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .sempre table { margin-top: 4px; }
-
-  .aviso { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--pagina); color: var(--texto-2); font-size: 15px; }
-
-  footer { margin-top: 40px; color: var(--texto-2); font-size: 14px; }
-  footer h2 { font-size: 17px; color: var(--texto); }
-  footer ul { padding-left: 20px; }
-  footer li { margin: 4px 0; }
-  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
-
-  .pagina{max-width:1080px}
-  .sobretitulo{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--eixo);margin-bottom:28px}
-  h1{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.04em;line-height:1.05}
-  .blocos{gap:0;border-block:1px solid var(--eixo);padding-block:12px}
-  .bloco{background:transparent;border:0;padding:12px}
-  .bloco .valor{font-size:clamp(28px,4vw,42px);font-variant-numeric:tabular-nums}
-  .recortes{margin:28px 0;padding:24px;background:var(--superficie);border:1px solid var(--borda);border-radius:14px}
-  .recortes h2{margin:0 0 8px;font-size:26px;line-height:1.18}
-  .recortes label{display:inline-block;padding:10px 12px;cursor:pointer}
-  .recortes input:checked+label{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--serie-1)}
-  .recortes ul{list-style:none;padding:0}
-  .recortes li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr 124px;align-items:center;gap:12px;padding:8px 0}
-  .recortes b{text-align:right;font-variant-numeric:tabular-nums}
-  .recortes meter{width:100%;height:20px}
-  .recortes meter::-webkit-meter-optimum-value{background:var(--serie-1)}
-  #estrito:checked~.verificar,#verificar:checked~.estrito{display:none}
-  @media(max-width:620px){
-    .recortes{padding:16px}
-    .recortes li{grid-template-columns:1fr auto;gap:4px}
-    .recortes meter{grid-row:2;grid-column:1/-1}
-    .recortes b{font-size:14px}
-  }
+{{css_base}}
+:root{--pagina:var(--bg);--superficie:var(--bg);--texto:var(--fg);--texto-2:var(--dim);--grade:var(--line);--eixo:var(--line);--neutro:var(--calm);--serie-1:#147d5c;--serie-2:#c07f1a;--serie-3:#5b78b8}
+[data-theme=dark]{--serie-1:#2fa882;--serie-2:#c48a2c;--serie-3:#6489dc}
+.explica{color:var(--dim);max-width:46em;margin:0 0 16px}
+.blocos{display:flex;flex-wrap:wrap;gap:18px clamp(26px,5vw,70px)}
+.bloco .valor{font:680 clamp(30px,3.6vw,46px)/1 Bricolage,sans-serif;letter-spacing:-.04em}
+.bloco .rotulo{font-weight:600;margin-top:4px}.bloco{display:flex;flex-direction:column;max-width:210px}.bloco .valor{order:-1}
+.bloco .nota{font-size:14px;color:var(--dim)}
+.frases{color:var(--dim);max-width:52em;padding-left:20px;margin:22px 0 0}.frases li{margin:6px 0}.frases strong{color:var(--fg)}
+.legenda{list-style:none;padding:0}
+.grafico{position:relative;width:100%}
+.sem-grafico .grafico,.sem-grafico .legenda{display:none}
+.rolagem{overflow-x:auto}
+td.n,th.n{text-align:right;white-space:nowrap}
+.aviso{color:var(--dim)}
+.recortes label{display:inline-block;padding:10px 14px 10px 0;cursor:pointer}
+.recortes input:checked+label{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
+.recortes ul{list-style:none;padding:0;max-width:820px}
+.recortes li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr 124px;align-items:center;gap:12px;padding:6px 0}
+.recortes b{text-align:right}
+.recortes meter{width:100%;height:18px}
+.recortes meter::-webkit-meter-bar{background:var(--panel);border:0;border-radius:2px}
+.recortes meter::-webkit-meter-optimum-value{background:var(--serie-1);border-radius:2px}
+#estrito:checked~.verificar,#verificar:checked~.estrito{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.chips button{border:1px solid var(--line);background:none;border-radius:20px;padding:7px 13px;font-weight:600;font-size:15px}
+.chips button small{font:500 12px var(--mono);color:var(--dim);margin-left:5px}
+.chips button:hover{border-color:var(--fg)}
+.chips [aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips [aria-pressed=true] small{color:inherit}
+#campo{cursor:pointer}
+.duas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:clamp(26px,4vw,60px);margin-top:26px}
+.duas h3{font-size:20px;margin-bottom:8px}
+.cabe{list-style:none;margin:0;padding:0}
+.cabe li{display:grid;grid-template-columns:3.2em 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.cabe b{font:680 22px/1.2 Bricolage,sans-serif}.cabe a{font-weight:650}.cabe p{font-size:14px;color:var(--dim)}
+.proxima button{display:grid;grid-template-columns:1fr auto;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;text-align:left;font-weight:600}
+.proxima button:hover{color:var(--strong)}.proxima span{color:var(--dim);font-weight:450;font-size:15px}
+@media(max-width:820px){.duas{grid-template-columns:1fr}}
+@media(max-width:620px){.recortes li{grid-template-columns:1fr auto;gap:4px}.recortes meter{grid-row:2;grid-column:1/-1}}
 </style>
 </head>
 <body>
-<div class="pagina">
-  <header>
-    <p class="sobretitulo">Radar de Vagas de Dados e TI · Brasil</p>
-    <h1>O que as vagas de dados pedem</h1>
-    <p class="abertura">{{abertura}}</p>
-  </header>
-
-  <div class="blocos">{{blocos}}</div>
-  <p class="explica">{{cobertura}}</p>
+<header class="topo"><a class="rb" href="https://balchuna.github.io/" aria-label="Rafael Balchuna">RB<i></i></a><span>Radar de vagas de dados</span>
+<div class="fim"><a href="https://github.com/Balchuna/radar-vagas-dados">Código</a><button id="tema">Escuro</button></div></header>
+<main>
+<div class="abre">
+  <p class="micro">Coleta de {{data_coleta}} · {{vagas_dados}} vagas de dados abertas</p>
+  <h1>Marque o que você sabe. Veja <em>quais vagas cabem</em>.</h1>
+  <p class="lead">Cada coluna é uma vaga de dados aberta agora, e cada bloco é uma skill que ela cita. Os blocos que você já domina se acendem.</p>
+</div>
+<section aria-label="Quais vagas cabem">
+  <div class="chips" id="skills-suas" role="group" aria-label="Skills que você sabe"></div>
+  <div class="placar">
+    <div class="foco"><b id="cabem"></b><span id="cabem-t" role="status"></span></div>
+    <div><b id="media"></b><span>das skills citadas, em média</span></div>
+  </div>
+  <div class="quadro" id="qc"><canvas id="campo" aria-hidden="true"></canvas><div class="dica"></div></div>
+  <label for="corte" class="micro" id="corte-t"></label><input type="range" id="corte" min="30" max="100" step="5" value="70">
+  <div class="barra" id="filtros"></div>
+  <div class="duas">
+    <div><h3>As vagas mais próximas de você</h3><ul class="cabe" id="lista"></ul></div>
+    <div class="proxima"><h3>O que aprender em seguida</h3><p class="explica" style="margin-bottom:10px">Quantas vagas a mais passam do corte com cada skill. Clique para somar.</p><div id="proxima"></div></div>
+  </div>
+  <p class="explica" style="margin-top:22px">Citar não é exigir: a descrição mistura requisito, diferencial e contexto. Use para escolher o que ler primeiro, não para descartar uma vaga.</p>
+</section>
+<section><h2>O retrato desta coleta</h2><p class="explica">{{abertura}}</p>
+  <div class="blocos">{{blocos}}</div><ul class="frases">{{frases}}</ul><p class="explica" style="margin-top:16px">{{cobertura}}</p></section>
   <section class="recortes">
     <h2>O que estudar para uma vaga de entrada?</h2>
     <p>Compare as seis competências mais citadas em cada grupo. Título sem nível exige leitura dos requisitos. Amostras pequenas mudam muito com uma única vaga.</p>
@@ -154,16 +82,14 @@
     <ul class="estrito">{{estrito}}</ul><ul class="verificar">{{verificar}}</ul>
     <a href="#entrada">Ver vagas com nível de entrada explícito</a>
   </section>
-  <ul class="frases">{{frases}}</ul>
-
-  <section class="cartao" id="skills">
+  <section id="skills">
     <h2>Skills mais pedidas nas vagas de dados</h2>
     <p class="explica">Percentual das {{vagas_dados}} vagas de dados abertas que citam cada skill no título ou na descrição. Uma vaga costuma citar várias.</p>
     <div class="grafico" style="height: {{altura_skills}}px"><canvas id="graf-skills" role="img" aria-label="Barras horizontais: percentual das vagas de dados que citam cada skill. Os valores estão na tabela abaixo."></canvas></div>
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_skills}}</div></details>
   </section>
 
-  <section class="cartao" id="nivel">
+  <section id="nivel">
     <h2>Como o grupo ampliado se compara às vagas de pleno em diante?</h2>
     <p class="explica">Compara as {{vagas_acessiveis}} vagas de dados de estágio, júnior ou sem nível no título com as {{vagas_pleno}} de pleno para cima. Só entram skills citadas em pelo menos 10 vagas de dados. No topo, as mais típicas desse grupo ampliado.</p>
     <ul class="legenda" aria-hidden="true"><li><i style="background: var(--serie-1)"></i>Estágio, júnior ou sem nível</li><li><i style="background: var(--serie-2)"></i>Pleno, sênior ou liderança</li></ul>
@@ -172,7 +98,7 @@
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_nivel}}</div></details>
   </section>
 
-  <section class="cartao" id="bi">
+  <section id="bi">
     <h2>Power BI, Looker ou Tableau?</h2>
     <p class="explica">Percentual das vagas de dados que citam cada ferramenta de BI.</p>
     <div class="grafico" style="height: {{altura_bi}}px"><canvas id="graf-bi" role="img" aria-label="Barras horizontais: percentual das vagas de dados que citam cada ferramenta de BI. Os valores estão na tabela abaixo."></canvas></div>
@@ -180,7 +106,7 @@
     <div class="sempre"><p class="explica" style="margin: 16px 0 0">Quantas vagas pedem só uma das três:</p><div class="rolagem">{{tabela_bi_comb}}</div></div>
   </section>
 
-  <section class="cartao" id="modalidade">
+  <section id="modalidade">
     <h2>Remoto, híbrido ou presencial</h2>
     <p class="explica">Modalidade informada pela fonte, pelo local ou pela descrição da vaga. A parte cinza são vagas que não dizem a modalidade.</p>
     <ul class="legenda" aria-hidden="true"><li><i style="background: var(--serie-1)"></i>Remoto</li><li><i style="background: var(--serie-2)"></i>Híbrido</li><li><i style="background: var(--serie-3)"></i>Presencial</li><li><i style="background: var(--neutro)"></i>Não informada</li></ul>
@@ -188,13 +114,13 @@
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_modalidade}}</div></details>
   </section>
 
-  <section class="cartao" id="pares">
+  <section id="pares">
     <h2>Skills que andam juntas</h2>
     <p class="explica">Pares de skills citados na mesma vaga de dados.</p>
     <div class="sempre rolagem">{{tabela_pares}}</div>
   </section>
 
-  <section class="cartao" id="empresas">
+  <section id="empresas">
     <h2>Empresas que mais publicam vagas de dados</h2>
     <p class="explica">Só entre as {{empresas_consultadas}} empresas acompanhadas. Não é um ranking do mercado.</p>
     <ul class="legenda" aria-hidden="true"><li><i style="background: var(--serie-1)"></i>Estágio, júnior ou sem nível</li><li><i style="background: var(--serie-2)"></i>Pleno, sênior ou liderança</li></ul>
@@ -202,14 +128,14 @@
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_empresas}}</div></details>
   </section>
 
-  <section class="cartao" id="idade">
+  <section id="idade">
     <h2>Há quanto tempo as vagas estão abertas</h2>
     <p class="explica">Dias entre a publicação e a coleta, nas vagas de dados abertas. Vaga antiga e ainda aberta pode ser difícil de preencher ou ter sido esquecida no ar.</p>
     <div class="grafico" style="height: 220px"><canvas id="graf-idade" role="img" aria-label="Colunas: vagas de dados por faixa de dias desde a publicação. Os valores estão na tabela abaixo."></canvas></div>
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_idade}}</div></details>
   </section>
 
-  <section class="cartao" id="evolucao">
+  <section id="evolucao">
     <h2>Evolução semana a semana</h2>
     <p class="explica">Vagas de dados vistas em cada semana com coleta. A série cresce a cada execução semanal.</p>
     {{evolucao_aviso}}
@@ -217,13 +143,13 @@
     <details><summary>Ver tabela</summary><div class="rolagem">{{tabela_evolucao}}</div></details>
   </section>
 
-  <section class="cartao" id="entrada">
+  <section id="entrada">
     <h2>Vagas abertas de estágio e júnior</h2>
     <p class="explica">Vagas de dados e TI que dizem estágio ou júnior no título, na data da coleta. Confira na página da empresa se a vaga ainda está aberta.</p>
     <div class="sempre rolagem">{{tabela_entrada}}</div>
   </section>
 
-  <footer>
+  <section id="metodo">
     <h2>Como ler estes números</h2>
     <ul>
       <li>Fontes: APIs públicas de vagas do Greenhouse, da Lever e da Ashby, só para as {{empresas_consultadas}} empresas da lista do projeto, com vaga no Brasil ou na América Latina. Não representa o mercado inteiro: Gupy e LinkedIn ficaram de fora (veja <code>docs/FONTES.md</code>).</li>
@@ -232,10 +158,78 @@
     </ul>
     <div class="rolagem">{{tabela_qualidade}}</div>
     <p>Coleta de {{data_coleta}}. Página gerada por <code>python scripts/relatorio.py</code> a partir de <code>sql/analises.sql</code>. Código e método: <a href="https://github.com/Balchuna/radar-vagas-dados">github.com/Balchuna/radar-vagas-dados</a>.</p>
-  </footer>
-</div>
+  </section>
+</main>
+<footer><span>Uma amostra de {{empresas_consultadas}} empresas, não o mercado inteiro.</span><span>Rafael Balchuna</span></footer>
 
 <script id="dados" type="application/json">{{dados_json}}</script>
+<script>
+{{js_base}}
+idioma = 'pt'; raiz.lang = 'pt-BR'; aplicarTema(tema()); // esta página só existe em português
+const DADOS = JSON.parse($('#dados').textContent);
+const seguro = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const VAGAS = DADOS.vagas_dados.map(v => ({...v, skills: v.skills ? v.skills.split('|') : []})).filter(v => v.skills.length);
+const NIVEL = {estagio: 'estágio', junior: 'júnior', pleno: 'pleno', senior: 'sênior', lideranca: 'liderança', nao_informada: 'nível não informado'};
+const MODO = {remoto: 'remoto', hibrido: 'híbrido', presencial: 'presencial', nao_informada: 'modalidade não informada'};
+const citadas = {}; VAGAS.forEach(v => v.skills.forEach(s => citadas[s] = (citadas[s] || 0) + 1));
+const ordem = Object.keys(citadas).sort((a, b) => citadas[b] - citadas[a] || a.localeCompare(b));
+let sei = new Set(ordem.slice(0, 2)), abertas = false, filtro = {nivel: false, remoto: false}, alvo = null, colunas = [];
+try { const g = JSON.parse(localStorage.getItem('radar-skills')); if (g) sei = new Set(g.filter(s => citadas[s])); } catch {}
+const cobre = (v, mais) => v.skills.filter(s => sei.has(s) || s === mais).length / v.skills.length;
+const corte = () => $('#corte').value / 100;
+const naTela = () => VAGAS.filter(v => (!filtro.nivel || ['estagio', 'junior', 'nao_informada'].includes(v.senioridade)) && (!filtro.remoto || v.modalidade === 'remoto'));
+function botoes(onde, itens) {
+  $(onde).replaceChildren(...itens.map(([html, on, f, cls], k) => {
+    const b = document.createElement('button'); b.innerHTML = html; b.className = cls || ''; if (on !== null) b.setAttribute('aria-pressed', on);
+    b.onclick = () => { f(); $(onde).children[Math.min(k, $(onde).children.length - 1)]?.focus({preventScroll: true}); }; return b;
+  }));
+}
+function alterna(s) { sei.has(s) ? sei.delete(s) : sei.add(s); try { localStorage.setItem('radar-skills', JSON.stringify([...sei])); } catch {} tudo(); }
+function campo(vagas) {
+  const maior = Math.max(...VAGAS.map(v => v.skills.length)), W0 = $('#campo').clientWidth, passo = W0 / Math.max(vagas.length, 24), vao = passo > 7 ? 2 : 1;
+  const h = Math.max(6, Math.min(13, passo - vao)), H = maior * (h + vao) + 30, [c, W] = preparar($('#campo'), H), chao = H - 24;
+  colunas = vagas;
+  let ultima = -1;
+  vagas.forEach((v, i) => {
+    const ok = cobre(v) >= corte(), x = i * passo; if (ok) ultima = i;
+    [...v.skills].sort((a, b) => sei.has(b) - sei.has(a)).forEach((s, k) => {
+      const y = chao - (k + 1) * (h + vao);
+      c.fillStyle = cor(sei.has(s) ? ok ? 'accent' : 'calm2' : 'panel'); c.fillRect(x, y, passo - vao, h);
+    });
+    if (alvo === v) { c.strokeStyle = cor('fg'); c.lineWidth = 2; c.strokeRect(x - 1, chao - v.skills.length * (h + vao) - 2, passo - vao + 2, v.skills.length * (h + vao) + 2); }
+  });
+  c.strokeStyle = cor('line'); c.lineWidth = 1; c.beginPath(); c.moveTo(0, chao + .5); c.lineTo(W, chao + .5); c.stroke();
+  c.font = '500 12px ' + cor('mono');
+  if (ultima >= 0) {
+    const x = (ultima + 1) * passo - vao / 2; c.strokeStyle = cor('fg'); c.beginPath(); c.moveTo(0, chao + 5); c.lineTo(x, chao + 5); c.stroke();
+    c.fillStyle = cor('fg'); c.fillText('passam do corte', 0, H - 3);
+  }
+  c.fillStyle = cor('dim'); c.textAlign = 'right'; c.fillText('altura = skills citadas', W, H - 3); c.textAlign = 'left';
+}
+function falta(v) { const f = v.skills.filter(s => !sei.has(s)); return f.length ? 'Falta ' + f.slice(0, 6).map(seguro).join(', ') + (f.length > 6 ? ` e mais ${f.length - 6}` : '') : 'Você cobre tudo que ela cita'; }
+function tudo() {
+  const vagas = naTela().sort((a, b) => cobre(b) - cobre(a) || b.skills.length - a.skills.length || a.titulo.localeCompare(b.titulo)), n = vagas.filter(v => cobre(v) >= corte()).length;
+  $('#cabem').textContent = n; $('#cabem-t').textContent = `de ${vagas.length} vagas passam do corte`;
+  $('#media').textContent = num(vagas.length ? 100 * vagas.reduce((s, v) => s + cobre(v), 0) / vagas.length : 0) + '%';
+  $('#corte-t').textContent = `Corte: você sabe pelo menos ${$('#corte').value}% do que a vaga cita`;
+  const base = ordem.filter(s => citadas[s] > 2 || sei.has(s)), lista = abertas ? ordem : base.filter((s, i) => i < 24 || sei.has(s));
+  botoes('#skills-suas', [...lista.map(s => [`${seguro(s)}<small>${citadas[s]}</small>`, sei.has(s), () => alterna(s)]), [abertas ? 'Mostrar menos' : `Ver as ${ordem.length}`, null, () => { abertas = !abertas; tudo(); }]]);
+  botoes('#filtros', [['Só entrada ou sem nível', filtro.nivel, () => { filtro.nivel = !filtro.nivel; tudo(); }, 'bt'], ['Só remotas', filtro.remoto, () => { filtro.remoto = !filtro.remoto; tudo(); }, 'bt'], ['Limpar skills', null, () => { sei.clear(); alterna(ordem[0]); alterna(ordem[0]); }, 'bt']]);
+  $('#lista').innerHTML = vagas.slice(0, 7).map(v => `<li><b>${num(100 * cobre(v))}%</b><div><a href="${seguro(v.url)}" rel="noopener">${seguro(v.titulo)}</a><p>${seguro(v.empresa)} · ${NIVEL[v.senioridade] || seguro(v.senioridade)} · ${MODO[v.modalidade]}</p><p>${falta(v)}</p></div></li>`).join('') || '<li>Nenhuma vaga neste filtro.</li>';
+  const ganhos = ordem.filter(s => !sei.has(s)).map(s => ({s, g: vagas.filter(v => cobre(v) < corte() && cobre(v, s) >= corte()).length, m: vagas.filter(v => v.skills.includes(s)).length})).sort((a, b) => b.g - a.g || b.m - a.m).slice(0, 6);
+  botoes('#proxima', ganhos.map(o => [`${seguro(o.s)}<span>${o.g ? '+' + o.g + (o.g > 1 ? ' vagas' : ' vaga') : 'citada em ' + o.m}</span>`, null, () => alterna(o.s)]));
+  campo(vagas);
+}
+function aponta(ev) {
+  const r = $('#campo').getBoundingClientRect(), passo = r.width / Math.max(colunas.length, 24), i = Math.floor((ev.clientX - r.left) / passo), v = colunas[i] || null;
+  if (v === alvo) return; alvo = v; campo(colunas);
+  dica($('#qc'), (i + .5) * passo, 60, v && `<b>${seguro(v.titulo)}</b>${seguro(v.empresa)} · ${num(100 * cobre(v))}% das ${v.skills.length} skills<br>${falta(v)}`);
+}
+$('#campo').onpointermove = $('#campo').onpointerdown = aponta;
+$('#campo').onpointerleave = () => { alvo = null; dica($('#qc')); campo(colunas); };
+$('#corte').oninput = tudo;
+aoMudar.push(() => campo(colunas)); tudo();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (function () {
@@ -263,7 +257,7 @@
       var meta = chart.getDatasetMeta(0);
       ctx.save();
       ctx.fillStyle = cor("--texto-2");
-      ctx.font = "13px system-ui, -apple-system, 'Segoe UI', sans-serif";
+      ctx.font = "13px DM, system-ui, sans-serif";
       var horizontal = chart.options.indexAxis === "y";
       ctx.textAlign = horizontal ? "left" : "center";
       ctx.textBaseline = horizontal ? "middle" : "bottom";
@@ -340,7 +334,7 @@
   function desenhar() {
     graficos.forEach(function (g) { g.destroy(); });
     graficos = [];
-    Chart.defaults.font.family = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+    Chart.defaults.font.family = "DM, system-ui, sans-serif";
     Chart.defaults.font.size = 13;
     Chart.defaults.color = cor("--texto-2");
 
@@ -458,10 +452,6 @@
   }
 
   desenhar();
-  if (window.matchMedia) {
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    if (mq.addEventListener) mq.addEventListener("change", desenhar);
-  }
   // Tema forçado por quem incorpora a página (atributo data-theme no <html>).
   if (window.MutationObserver) {
     new MutationObserver(desenhar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Português**
 
-[Comparar competências por nível](https://balchuna.github.io/radar-vagas-dados/)
+[Marcar o que você sabe e ver quais vagas cabem](https://balchuna.github.io/radar-vagas-dados/)
 
 Estágio e júnior explícitos têm um recorte próprio. Os anúncios sem senioridade ficam separados para revisão. A cobertura informa falhas da coleta. A comparação histórica ampliada continua disponível abaixo, com o mesmo critério de agrupamento anterior.
 

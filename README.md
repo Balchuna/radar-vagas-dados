@@ -23,7 +23,7 @@ Collection of 21 December 2026: 1,139 open postings, 80 of them in data.
 | Power BI | 20.0% |
 
 - Only 2 of the 80 data postings say "intern" or "junior" in the title. Another 23 give no level at all.
-- **No skill reliably separates entry-level postings from senior ones.** An earlier version of this page listed several. They were noise, and the next section explains how I found out.
+- **No skill reliably separates entry-level postings from senior ones.** An earlier version of this page listed several. They were noise, and the next section explains why.
 
 ## The mistake worth reading
 
@@ -31,7 +31,7 @@ The first version compared about 25 skills between two groups and reported every
 
 There was a second problem. When a skill had 0 mentions in the small group, the margin formula assumed zero variance and shrank, so the weakest evidence looked the strongest.
 
-I replaced it with Fisher's exact test and a Benjamini-Hochberg correction, then reprocessed every published week. Nothing passed, in any week. The page now says so, and also warns when one company supplies 30% or more of the entry-level group. The code is in [`relatorio.py`](src/radar/relatorio.py) and the reasoning in [decision 22](docs/DECISOES.md).
+A code review with Claude Code caught both. The page now uses Fisher's exact test with a Benjamini-Hochberg correction, and every published week was reprocessed. Nothing passed, in any week. The page now says so, and also warns when one company supplies 30% or more of the entry-level group. The code is in [`relatorio.py`](src/radar/relatorio.py) and the reasoning in [decision 22](docs/DECISOES.md).
 
 ## How it works
 
@@ -66,6 +66,6 @@ python -m pytest -q
 
 ## Built with
 
-Python, requests, SQLite, SQL (CTEs and window functions), Chart.js, pytest, GitHub Actions. I used Claude Code as a coding assistant.
+Python, requests, SQLite, SQL (CTEs and window functions), Chart.js, pytest, GitHub Actions. Built with AI assistance (Claude Code).
 
 [MIT](LICENSE) for the code. The postings belong to the companies that published them.
